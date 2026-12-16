@@ -86,6 +86,10 @@ def test_no_key_and_skip(monkeypatch):
         ("結婚していません", False),
         ("結婚していない", False),
         ("I'm married", True),
+        ("Yes, I’m married", True),
+        ("Yes, I am legally married", True),
+        ("Yes, married", True),
+        ("No, I'm not married", False),
         ("結婚しています", True),
     ],
 )

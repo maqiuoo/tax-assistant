@@ -67,7 +67,7 @@ PATTERNS = {
         "jobless": "失业|失業|unemployed|실업",
     },
     "married": {
-        True: r"已婚|結婚して(?:います|いる)|^(?:i(?: am|['’]m) )?(?:legally )?married\b|기혼|配偶(和|在|没有|无)|배우자가",
+        True: r"已婚|結婚して(?:います|いる)|(?:^(?:yes[,\s]+)?|\bi(?:\s+am|['’]m)\s+)(?:legally\s+)?married\b|기혼|配偶(和|在|没有|无)|배우자가",
         False: r"未婚|独身|結婚して(?:いません|いない|ません|ない)|\b(?:unmarried|not (?:legally )?married|single)\b|미혼",
     },
     "spouse_income": {
