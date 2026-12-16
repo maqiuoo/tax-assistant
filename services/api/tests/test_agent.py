@@ -90,6 +90,8 @@ def test_no_key_and_skip(monkeypatch):
         ("Yes, I am legally married", True),
         ("Yes, married", True),
         ("I live in Tokyo. I'm single.", False),
+        ("I’m married and we live on a single income.", True),
+        ("We file a single return. I'm unmarried.", False),
         ("No, I'm not married", False),
         ("結婚しています", True),
     ],
