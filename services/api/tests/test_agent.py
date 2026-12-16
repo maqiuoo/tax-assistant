@@ -89,6 +89,7 @@ def test_no_key_and_skip(monkeypatch):
         ("Yes, I’m married", True),
         ("Yes, I am legally married", True),
         ("Yes, married", True),
+        ("I live in Tokyo. I'm single.", False),
         ("No, I'm not married", False),
         ("結婚しています", True),
     ],
@@ -108,12 +109,25 @@ def test_marital_status(message, married):
         "I'm married, I think",
         "No, I'm married",
         "If I'm married, what changes?",
+        "I'm married. I'm single.",
     ],
 )
 def test_uncertain_marital_status(message):
     turn = chat(field="married", message=message)
     assert turn.suggestion is None
     assert turn.profile.married is None
+
+
+@pytest.mark.parametrize("separator", [". ", " and ", ", "])
+def test_combined_marital_status(separator):
+    turn = chat(
+        field="married", message=f"I’m married{separator}My spouse has no income."
+    )
+    assert turn.suggestion.model_dump(exclude_none=True) == {
+        "married": True,
+        "spouse_income": 0,
+    }
+    assert turn.profile.married is None and turn.profile.spouse_income is None
 
 
 def test_validation():
