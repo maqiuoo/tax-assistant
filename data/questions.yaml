@@ -55,7 +55,7 @@ fields:
     - permanent
     - working
     - study
-    - other
+    - foreign
     label:
       ja: 国籍・在留資格の区分は？
       zh-Hans: 你的国籍或在留资格类别是？
@@ -280,6 +280,11 @@ fields:
       zh-Hans: 除配偶外，有共同生计、可能受扶养的亲属等吗？
       ko: 배우자 외에 생계를 같이하는 부양 후보가 있나요?
       en: Any potential dependents sharing finances other than your spouse?
+  relation:
+    group: family
+    type: select
+    options: [parent, child, sibling, other]
+    label: {ja: 続柄, zh-Hans: 与该亲属的关系, ko: 친족 관계, en: Relationship}
   rel_age:
     group: family
     type: number
@@ -588,6 +593,14 @@ fields:
       ko: 다른 협정국 보험과 관련 있나요?
       en: Also connected to coverage in an agreement country?
 choices:
+  foreign:
+    ja: その他の外国籍
+    zh-Hans: 其他外籍
+    ko: 기타 외국 국적
+    en: Other foreign national
+  parent: {ja: 親, zh-Hans: 父母, ko: 부모, en: Parent}
+  child: {ja: 子, zh-Hans: 子女, ko: 자녀, en: Child}
+  sibling: {ja: 兄弟姉妹, zh-Hans: 兄弟姐妹, ko: 형제자매, en: Sibling}
   employee:
     ja: 会社員
     zh-Hans: 公司职员

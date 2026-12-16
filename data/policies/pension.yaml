@@ -4,11 +4,13 @@ year: 2026
 sources:
 - pension
 summary:
-  ja: 日本国籍・国内住所がなく公的年金を脱退済みで対象期間6か月以上。老齢年金の資格期間10年未満で年金受給権歴がない等が条件。
-  zh-Hans: 非日本籍、无日本住所、已退公共年金且有效期间满6个月，老龄年金资格期不足10年且从未取得年金领取权等可核查一次性给付。
-  ko: 외국 국적으로 일본 주소 없이 공적 연금 탈퇴 후 대상 기간 6개월 이상, 노령연금 자격 기간 10년 미만, 수급권 이력 없음 등이 조건입니다.
+  ja: 日本国籍・国内住所がなく公的年金を脱退済みで対象期間6か月以上。老齢年金の資格期間10年未満で年金受給権歴がない等が条件。支給額計算の上限は、国民年金の最終納付月または厚生年金の最終月が2021年4月以降なら60か月、それ以前は36か月です。
+  zh-Hans: 非日本籍、无日本住所、已退公共年金且有效期间满6个月，老龄年金资格期不足10年且从未取得年金领取权等可核查一次性给付。计算给付时，国民年金最后缴费月或厚生年金最终月在2021年4月起的，上限为60个月，此前为36个月。
+  ko: 외국 국적으로 일본 주소 없이 공적 연금 탈퇴 후 대상 기간 6개월 이상, 노령연금 자격 기간 10년 미만, 수급권 이력 없음 등이 조건입니다. 국민연금 최종 납부월 또는 후생연금 최종월이 2021년 4월 이후이면 산정 상한은 60개월, 이전이면
+    36개월입니다.
   en: Non-Japanese nationals no longer enrolled or domiciled in Japan need at least 6 qualifying months, less than 10 qualifying years and no
-    past pension entitlement.
+    past pension entitlement. The calculation uses up to 60 months if the last National Pension contribution month or final Employees’ Pension
+    month falls in or after April 2021. Earlier periods are capped at 36 months.
 steps:
   ja: 年金事務所で通算への影響と添付書類を確認し、日本年金機構へ請求書を送付。
   zh-Hans: 向年金事务所核实对缴费期合算的影响与所需附件，向日本年金机构寄送请求书。

@@ -8,8 +8,7 @@ summary:
   ja: 同一生計の家族分を含む対象医療費から各給付を引いた額が10万円（総所得金額等200万円未満はその5%）を超える部分を控除。上限200万円。
   zh-Hans: 本人及共同生计家属的合规医疗费逐项扣除补偿后，超出10万日元（总所得等低于200万日元时为其5%）的部分可扣除，最高200万日元。
   ko: 동일 생계 가족 포함 대상 의료비에서 각 보전액을 뺀 뒤 10만 엔(총소득금액 등 200만 엔 미만은 5%) 초과분을 최대 200만 엔까지 공제합니다.
-  en: Deduct eligible household costs net of matching reimbursements above 10 ten-thousand yen units (5% of aggregate income below 200 such units),
-    capped at 200 units.
+  en: Deduct eligible family costs net of reimbursements above ¥100,000 (5% of aggregate income if under ¥2,000,000), up to a deduction of ¥2,000,000.
 steps:
   ja: 医療費控除の明細書を作成し税務署で確定申告。領収書は原則5年保存。
   zh-Hans: 制作医疗费扣除明细表，向税务署办理确定申报。收据原则上保存5年。
@@ -19,4 +18,4 @@ deadline:
   ja: 確定申告期限は原則翌年3月15日
   zh-Hans: 确定申报期限原则为次年3月15日
   ko: 확정신고 원칙상 다음 해 3월 15일
-  en: Ordinary filing deadline March 15 (month 3) of the following year
+  en: Ordinary filing deadline is March 15 of the following year.
