@@ -64,6 +64,23 @@ def test_no_key_and_skip(monkeypatch):
     assert chat(message="医療費控除の手続き", lang="en", ai=True).lang == "ja"
 
 
+@pytest.mark.parametrize(
+    "message,married",
+    [
+        ("unmarried", False),
+        ("I am not married", False),
+        ("結婚していません", False),
+        ("結婚していない", False),
+        ("I'm married", True),
+        ("結婚しています", True),
+    ],
+)
+def test_marital_status(message, married):
+    turn = chat(field="married", message=message)
+    assert turn.suggestion.married is married
+    assert turn.profile.married is None
+
+
 def test_validation():
     for body in (
         {"message": "ＡＢ１２３４５６７８ＣＤ"},
