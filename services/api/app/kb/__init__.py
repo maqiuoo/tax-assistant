@@ -95,7 +95,21 @@ def search(message):
     ]
     if exact:
         return max(exact)[1]
-    words = re.findall(r"[a-z]{4,}|[一-龥ぁ-んァ-ン가-힣]{3,}", query)
+    # Generic benefit types are insufficient evidence even if just one entry uses them.
+    generic = {
+        "allowance",
+        "deduction",
+        "benefit",
+        "support",
+        "credit",
+        "insurance",
+        "premium",
+    }
+    words = [
+        w
+        for w in re.findall(r"[a-z]{4,}|[一-龥ぁ-んァ-ン가-힣]{3,}", query)
+        if w not in generic
+    ]
     if not words:
         return None
     with index().connect() as conn:
