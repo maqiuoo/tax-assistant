@@ -12,6 +12,14 @@ test('a stale tab cannot overwrite another tab’s saved profile', async ({ page
   const city = page.getByLabel(/市区町村/)
   await city.fill('新宿区')
   await city.blur()
+  // Reload only after the asynchronous save has committed in the first tab.
+  await expect.poll(async () => {
+    const { origins } = await context.storageState({ indexedDB: true })
+    const records = origins.flatMap((origin) =>
+      (origin.indexedDB ?? []).flatMap((db) => db.stores.flatMap((store) => store.records)),
+    )
+    return records.find((record) => record.key === 'hiyori-v1')?.value?.profile?.city
+  }).toBe('新宿区')
   await page.reload()
   await page.getByText('开始自查').click()
   await page.getByText('我的档案').click()
