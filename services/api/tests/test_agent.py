@@ -1,9 +1,11 @@
 import json
+from collections import OrderedDict
 
 import httpx
 import pytest
 import yaml
 from fastapi.testclient import TestClient
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from services.api.app import llm
 from services.api.app.agent import amount
@@ -13,6 +15,18 @@ from services.api.app.models import DATA, Profile, Turn
 from services.api.app.rules import evaluate
 
 client = TestClient(app)
+
+
+def test_proxy_limits_use_distinct_forwarded_clients(monkeypatch):
+    counters = OrderedDict()
+    monkeypatch.setattr("services.api.app.main.buckets", counters)
+    proxy = "192.0.2.5"
+    forwarded = TestClient(
+        ProxyHeadersMiddleware(app, trusted_hosts=proxy), client=(proxy, 8000)
+    )
+    for ip in ("198.51.100.1", "198.51.100.2"):
+        forwarded.post("/api/evaluate", json={}, headers={"X-Forwarded-For": ip})
+    assert list(counters) == ["198.51.100.1", "198.51.100.2"]
 
 
 def chat(**kw):
