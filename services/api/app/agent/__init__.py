@@ -67,7 +67,7 @@ PATTERNS = {
         "jobless": "失业|失業|unemployed|실업",
     },
     "married": {
-        True: "已婚|結婚してい|married|기혼|配偶(和|在|没有|无)|my spouse|배우자가",
+        True: "已婚|結婚してい|married|기혼|配偶(和|在|没有|无)|배우자가",
         False: "未婚|独身|single|미혼",
     },
     "spouse_income": {
@@ -116,7 +116,18 @@ async def respond(req):
     )
     focus = search(message) if message else None
     suggestion = candidates(message, req.field) if message else None
-    if focus and suggestion and suggestion.model_fields_set == {"work"}:
+    if (
+        focus
+        and suggestion
+        and (
+            suggestion.model_fields_set == {"work"}
+            or re.search(
+                r"\?|^(?:how|what|can|does|do|is|where|when)\b|如何|怎么|吗|ですか|ますか|나요",
+                message,
+                re.I,
+            )
+        )
+    ):
         suggestion = None
     if suggestion:
         focus = None
