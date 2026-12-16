@@ -1,4 +1,6 @@
 {
+  "profileConflict": "다른 탭에서 프로필을 변경했습니다. 이번 변경 사항은 저장되지 않았습니다. 새로고침 후 다시 편집하세요.",
+  "reload": "새로고침",
   "relative": "친족",
   "addRelative": "생계를 같이하는 친족 추가",
   "removeRelative": "친족 삭제",

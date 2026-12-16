@@ -1,4 +1,6 @@
 {
+  "profileConflict": "其他标签页已更改档案。本次修改未保存，请重新载入后再编辑。",
+  "reload": "重新载入",
   "relative": "亲属",
   "addRelative": "添加另一位共同生计亲属",
   "removeRelative": "删除亲属",

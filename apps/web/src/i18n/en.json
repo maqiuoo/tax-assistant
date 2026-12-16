@@ -1,4 +1,6 @@
 {
+  "profileConflict": "Another tab changed your profile. Your last edit was not saved. Reload before editing again.",
+  "reload": "Reload",
   "relative": "Relative",
   "addRelative": "Add another relative sharing finances",
   "removeRelative": "Remove relative",

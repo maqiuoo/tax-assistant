@@ -1,4 +1,6 @@
 {
+  "profileConflict": "別のタブでプロフィールが更新されました。今回の変更は保存されていません。再読み込みしてから編集してください。",
+  "reload": "再読み込み",
   "relative": "親族",
   "addRelative": "同一生計の親族を追加",
   "removeRelative": "親族を削除",

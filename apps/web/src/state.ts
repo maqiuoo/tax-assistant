@@ -1,4 +1,4 @@
-import { del, get, set } from 'idb-keyval'
+import { get, update } from 'idb-keyval'
 import type { components } from './api'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
@@ -71,7 +71,12 @@ const dbKey = 'hiyori-v1'
 type Secret = { key: CryptoKey; salt: Uint8Array<ArrayBuffer> }
 type Encrypted = { salt: Uint8Array<ArrayBuffer>; iv: Uint8Array<ArrayBuffer>; cipher: ArrayBuffer }
 export type Local = { data: Data; secret?: Secret }
-export const load = () => get<Data | Encrypted>(dbKey)
+type Stored = Data | Encrypted | undefined
+let pending = Promise.resolve<Stored>(undefined)
+export function load() {
+  pending = get<Stored>(dbKey)
+  return pending
+}
 const encoder = new TextEncoder()
 export async function derive(
   pass: string,
@@ -98,23 +103,34 @@ export async function unlock(blob: Encrypted, pass: string): Promise<Local> {
   )
   return { secret, data: JSON.parse(new TextDecoder().decode(bytes)) }
 }
-let pending = Promise.resolve()
+async function encode(value?: Local): Promise<Stored> {
+  if (!value?.secret) return value?.data
+  const { secret, data } = value
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const cipher = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    secret.key,
+    encoder.encode(JSON.stringify(data)),
+  )
+  return { iv, salt: secret.salt, cipher }
+}
+
+export class ProfileConflict extends Error {}
+
 export function persist(value?: Local) {
-  pending = pending
-    .catch(() => {})
-    .then(async () => {
-      if (!value) return del(dbKey)
-      const { secret, data } = value
-      if (!secret) return set(dbKey, data)
-      const iv = crypto.getRandomValues(new Uint8Array(12))
-      const cipher = await crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv },
-        secret.key,
-        encoder.encode(JSON.stringify(data)),
-      )
-      await set(dbKey, { iv, salt: secret.salt, cipher })
+  const previous = pending
+  const write = previous.then(async (expected) => {
+    const next = await encode(value)
+    // Compare and write inside a single IndexedDB transaction. Encrypted saves
+    // have a fresh IV each time, so no decryption is needed for the comparison.
+    await update<Stored>(dbKey, (current) => {
+      if (JSON.stringify(current) !== JSON.stringify(expected)) throw new ProfileConflict()
+      return next
     })
-  return pending
+    return next
+  })
+  pending = write.catch(() => previous)
+  return write
 }
 
 export function sensitive(input: string) {

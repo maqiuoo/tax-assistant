@@ -2,6 +2,31 @@ import { test, expect } from '@playwright/test'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 
+test('a stale tab cannot overwrite another tab’s saved profile', async ({ page, context }) => {
+  const second = await context.newPage()
+  for (const tab of [page, second]) {
+    await tab.goto('/')
+    await tab.getByText('开始自查').click()
+    await tab.getByText('我的档案').click()
+  }
+  const city = page.getByLabel(/市区町村/)
+  await city.fill('新宿区')
+  await city.blur()
+  await page.reload()
+  await page.getByText('开始自查').click()
+  await page.getByText('我的档案').click()
+  await expect(city).toHaveValue('新宿区')
+  const prefecture = second.getByLabel('都道府县')
+  await prefecture.fill('大阪府')
+  await prefecture.blur()
+  await expect(second.getByRole('alert')).toContainText('其他标签页')
+  await second.getByRole('button', { name: '重新载入' }).click()
+  await second.getByText('开始自查').click()
+  await second.getByText('我的档案').click()
+  await expect(second.getByLabel(/市区町村/)).toHaveValue('新宿区')
+  await expect(prefecture).toHaveValue('')
+})
+
 test('profile, verdict and persistent checklist', async ({ page }) => {
   await page.goto('/')
   await page.getByText('开始自查').click()

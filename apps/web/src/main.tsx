@@ -18,6 +18,7 @@ import {
   evaluate,
   initial,
   persist,
+  ProfileConflict,
   load,
   unlock,
   restricted,
@@ -49,7 +50,10 @@ function App() {
   const [local, setLocal] = useState<Local>()
   const [blob, setBlob] = useState<Awaited<ReturnType<typeof load>>>()
   const [password, setPassword] = useState('')
-  const [storageError, setStorageError] = useState(false)
+  const [storageError, setStorageError] = useState<boolean | 'conflict'>(false)
+  function handleStorageError(error: unknown) {
+    setStorageError(error instanceof ProfileConflict ? 'conflict' : true)
+  }
   const [path, setPath] = useState<Page[]>(['home'])
   const page = path[path.length - 1]
   const [detail, setDetail] = useState('')
@@ -88,7 +92,7 @@ function App() {
     version.current++
     setLocal(next)
     setStorageError(false)
-    void persist(next).catch(() => setStorageError(true))
+    void persist(next).catch(handleStorageError)
     if (answer) {
       setResult(answer)
       setError('')
@@ -104,8 +108,8 @@ function App() {
       await persist()
       localStorage.removeItem('locale')
       window.location.reload()
-    } catch {
-      setStorageError(true)
+    } catch (error) {
+      handleStorageError(error)
     }
   }
   useEffect(() => {
@@ -191,6 +195,17 @@ function App() {
       el?.scrollIntoView({ block: 'center' })
     }
   }, [target, page, catalog])
+  if (storageError === 'conflict')
+    return (
+      <main className="narrow">
+        <div className="panel stack">
+          <p role="alert">{t('profileConflict')}</p>
+          <button className="primary" onClick={() => window.location.reload()}>
+            {t('reload')}
+          </button>
+        </div>
+      </main>
+    )
   if (!local)
     return (
       <main className="narrow">
