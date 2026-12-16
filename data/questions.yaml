@@ -1,0 +1,710 @@
+fields:
+  domicile:
+    group: about
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 日本に生活の本拠（住所）がありますか？
+      zh-Hans: 你的生活中心（住所）在日本吗？
+      ko: 생활 근거지(주소)가 일본인가요?
+      en: Is your main home (domicile) in Japan?
+  work:
+    group: about
+    type: select
+    options:
+    - employee
+    - self
+    - student
+    - jobless
+    - other
+    label:
+      ja: 現在の就業状況は？
+      zh-Hans: 你目前的工作状态是？
+      ko: 현재 취업 상태는 무엇인가요?
+      en: What is your employment status?
+  married:
+    group: about
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 法律上の配偶者がいますか？
+      zh-Hans: 你有法定配偶吗？
+      ko: 법률상 배우자가 있나요?
+      en: Do you have a legal spouse?
+  income_band:
+    group: about
+    type: select
+    options:
+    - low
+    - mid
+    - high
+    label:
+      ja: 年間の額面収入の目安は？
+      zh-Hans: 你的税前年收入大约在哪个区间？
+      ko: 연간 세전 수입 범위는?
+      en: What is your gross annual income range?
+  visa:
+    group: about
+    type: select
+    options:
+    - citizen
+    - permanent
+    - working
+    - study
+    - other
+    label:
+      ja: 国籍・在留資格の区分は？
+      zh-Hans: 你的国籍或在留资格类别是？
+      ko: 국적 또는 체류 자격은?
+      en: Which citizenship or residence category applies?
+  continuous:
+    group: about
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 日本に現在まで連続1年以上の居所がありますか？
+      zh-Hans: 到目前为止，你在日本连续有居所满1年吗？
+      ko: 일본에 계속 1년 이상 거소가 있나요?
+      en: Have you continuously had a place to stay in Japan for at least 1 year up to now?
+  prefecture:
+    group: about
+    type: text
+    options: []
+    label:
+      ja: 都道府県
+      zh-Hans: 都道府县
+      ko: 도도부현
+      en: Prefecture
+  city:
+    group: about
+    type: text
+    options: []
+    label:
+      ja: 市区町村（番地不要）
+      zh-Hans: 市区町村（不填街道门牌）
+      ko: 시구정촌(번지 제외)
+      en: Municipality (omit street address)
+  birth_month:
+    group: about
+    type: month
+    options: []
+    label:
+      ja: 生年月
+      zh-Hans: 出生年月
+      ko: 출생 연월
+      en: Birth month
+  stay:
+    group: about
+    type: number
+    options: []
+    label:
+      ja: 在留期間（月数）
+      zh-Hans: 在留期限（月数）
+      ko: 체류 기간(개월)
+      en: Authorized stay in months
+  years:
+    group: about
+    type: number
+    options: []
+    label:
+      ja: 日本での居住年数
+      zh-Hans: 在日居住年数
+      ko: 일본 거주 연수
+      en: Years living in Japan
+  leaving:
+    group: about
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 出国予定ですか？
+      zh-Hans: 计划离日吗？
+      ko: 출국 예정인가요?
+      en: Planning to leave Japan?
+  income:
+    group: money
+    type: yen
+    options: []
+    label:
+      ja: 今年の合計所得金額（収入から経費・給与所得控除等を引いた額）
+      zh-Hans: 今年合计所得金额（扣除必要经费、工资所得扣除等后）
+      ko: 올해 합계소득금액(경비·급여소득공제 등 차감 후)
+      en: Total income this year after expenses or employment income deduction
+  gross:
+    group: money
+    type: yen
+    options: []
+    label:
+      ja: 額面年収（源泉徴収票の支払金額等）
+      zh-Hans: 税前年收入（源泉征收票的支付金额等）
+      ko: 세전 연수입(원천징수표 지급액 등)
+      en: Gross annual income (e.g. payment on withholding slip)
+  aggregate:
+    group: money
+    type: yen
+    options: []
+    label:
+      ja: 今年の総所得金額等（申告書等で確認）
+      zh-Hans: 本年总所得金额等（総所得金額等，查申报资料）
+      ko: 올해 총소득금액 등(신고서 참조)
+      en: Aggregate income (総所得金額等, see return)
+  medical:
+    group: money
+    type: yen
+    options: []
+    label:
+      ja: 家族を含む対象医療費（各補てん分を引いた後）
+      zh-Hans: 家庭全年合规医疗费（逐项扣除补偿后）
+      ko: 가족 포함 대상 의료비(건별 보전액 차감 후)
+      en: Eligible family medical costs after separate reimbursements
+  donations:
+    group: money
+    type: yen
+    options: []
+    label:
+      ja: 今年のふるさと納税対象寄附額
+      zh-Hans: 今年符合故乡纳税条件的捐赠总额
+      ko: 올해 고향 납세 대상 기부액
+      en: Eligible hometown donations this year
+  social_paid:
+    group: money
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 対象社会保険料を負担しましたか（天引き含む）？
+      zh-Hans: 今年你承担过合规社保费吗（含工资代扣）？
+      ko: 대상 사회보험료를 냈나요(급여 공제 포함)?
+      en: Did you pay eligible social premiums including through payroll?
+  housing:
+    group: money
+    type: select
+    options:
+    - rent
+    - own
+    - loan
+    label:
+      ja: 住居の種類
+      zh-Hans: 住房类型
+      ko: 주거 형태
+      en: Housing
+  move_year:
+    group: money
+    type: number
+    options: []
+    label:
+      ja: 入居年
+      zh-Hans: 入住年份
+      ko: 입주 연도
+      en: Move-in year
+  shared:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 配偶者と生計を一にしていますか？
+      zh-Hans: 与配偶共同维持生计吗？
+      ko: 배우자와 생계를 같이하나요?
+      en: Do you share finances with your spouse?
+  spouse_income:
+    group: family
+    type: yen
+    options: []
+    label:
+      ja: 配偶者の年間合計所得金額
+      zh-Hans: 配偶全年合计所得金额
+      ko: 배우자 연간 합계소득금액
+      en: Spouse’s annual total income
+  spouse_country:
+    group: family
+    type: select
+    options:
+    - japan
+    - abroad
+    label:
+      ja: 配偶者の居住地
+      zh-Hans: 配偶居住地
+      ko: 배우자 거주지
+      en: Where does your spouse live?
+  spouse_business:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 配偶者は青色専従者給与を受けたか白色事業専従者ですか？
+      zh-Hans: 配偶领取青色申报专职工资或为白色申报事业专职者吗？
+      ko: 배우자가 청색 전종 급여를 받거나 백색 사업 전종자인가요?
+      en: Is your spouse a paid blue-return or a white-return family business worker?
+  spouse_support:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 国外の配偶者へ生活費等を送金しましたか？
+      zh-Hans: 今年给境外配偶汇过生活费等吗？
+      ko: 해외 배우자에게 생활비 등을 보냈나요?
+      en: Did you remit support to your spouse abroad?
+  mutual:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 配偶者側の特別控除・源泉徴収による重複がありますか？
+      zh-Hans: 是否与配偶一方特别扣除或预扣申报重复？
+      ko: 배우자의 특별공제 또는 원천징수와 중복되나요?
+      en: Is there a conflicting special deduction or withholding claim by your spouse?
+  relative:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 配偶者以外に同一生計の扶養候補の親族等がいますか？
+      zh-Hans: 除配偶外，有共同生计、可能受扶养的亲属等吗？
+      ko: 배우자 외에 생계를 같이하는 부양 후보가 있나요?
+      en: Any potential dependents sharing finances other than your spouse?
+  rel_age:
+    group: family
+    type: number
+    options: []
+    label:
+      ja: 親族の年末年齢
+      zh-Hans: 该亲属年末年龄
+      ko: 친족 연말 나이
+      en: Relative’s age at year end
+  rel_income:
+    group: family
+    type: yen
+    options: []
+    label:
+      ja: 親族の年間合計所得金額
+      zh-Hans: 该亲属全年合计所得
+      ko: 친족 연간 합계소득금액
+      en: Relative’s annual total income
+  rel_country:
+    group: family
+    type: select
+    options:
+    - japan
+    - abroad
+    label:
+      ja: 親族の居住地
+      zh-Hans: 该亲属居住地
+      ko: 친족 거주지
+      en: Relative’s residence
+  rel_business:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 親族は青色専従者給与を受けたか白色事業専従者ですか？
+      zh-Hans: 亲属领取青色申报专职工资或为白色申报事业专职者吗？
+      ko: 친족이 청색 전종 급여를 받거나 백색 사업 전종자인가요?
+      en: Is the relative a paid blue-return or white-return family business worker?
+  remit:
+    group: family
+    type: yen
+    options: []
+    label:
+      ja: 当該親族への年間生活費・教育費送金額
+      zh-Hans: 给该亲属的全年生活及教育汇款
+      ko: 해당 친족 연간 생활·교육비 송금액
+      en: Annual living and education support remitted to that relative
+  exception:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 国外親族の留学・障害特例の対象ですか（詳細不要）？
+      zh-Hans: 该境外亲属适用留学或残障例外吗（无需详情）？
+      ko: 해외 친족 유학·장애 예외 대상인가요(상세 불필요)?
+      en: Does a study or disability exception apply abroad (no details)?
+  single:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: ひとり親ですか？
+      zh-Hans: 是单亲家长吗？
+      ko: 한부모인가요?
+      en: Single parent?
+  child_month:
+    group: family
+    type: month
+    options: []
+    label:
+      ja: 養育中の最年少の子の生年月
+      zh-Hans: 抚养中最小孩子的出生年月
+      ko: 양육 중인 막내 출생 연월
+      en: Birth month of youngest child in your care
+  children:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 18歳到達後最初の3月末までの子を養育中ですか？
+      zh-Hans: 你在抚养未过满18岁后首个3月底的孩子吗？
+      ko: 18세 도달 후 첫 3월 말까지의 자녀를 양육하나요?
+      en: Raising a child through the first March after turning 18?
+  child_local:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: その子は国内居住又は海外留学の例外対象ですか？
+      zh-Hans: 该孩子住在日本或适用海外留学例外吗？
+      ko: 일본 거주 또는 해외 유학 예외 대상인가요?
+      en: Does that child live in Japan or qualify for a study exception?
+  delivery:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 妊娠85日以上の出産がありましたか？
+      zh-Hans: 有过怀孕满85天后的分娩吗？
+      ko: 임신 85일 이상 출산했나요?
+      en: Was there a delivery after at least 85 days of pregnancy?
+  birth_insured:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 出産時に日本の公的医療保険に加入していましたか？
+      zh-Hans: 分娩时有日本公共医疗保险吗？
+      ko: 출산 당시 일본 공적 의료보험에 가입했나요?
+      en: Covered by Japanese public health insurance at delivery?
+  birth_window:
+    group: family
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 出産翌日から2年以内ですか？
+      zh-Hans: 还在分娩次日起2年内吗？
+      ko: 출산 다음 날부터 2년 이내인가요?
+      en: Within 2 years from the day after delivery?
+  insurance:
+    group: work
+    type: select
+    options:
+    - national
+    - employee
+    - other
+    - none
+    label:
+      ja: 現在の公的医療保険は？
+      zh-Hans: 你目前参加哪种公共医保？
+      ko: 현재 공적 의료보험은?
+      en: Current public health coverage?
+  excluded:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 国保の適用除外ですか（短期滞在等、窓口で確認）？
+      zh-Hans: 属于国保除外对象吗（如短期停留，请向窗口确认）？
+      ko: 국보 적용 제외인가요(단기체류 등 창구 확인)?
+      en: Excluded from national coverage (e.g. short stay, check locally)?
+  seeking:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 一般被保険者として離職し、すぐ働けて求職中ですか？
+      zh-Hans: 以一般参保者身份离职、可立即工作且正在求职吗？
+      ko: 일반 피보험자로 이직 후 즉시 근무 가능하고 구직 중인가요?
+      en: Unemployed after general insured employment, available now and job hunting?
+  job_months:
+    group: work
+    type: number
+    options: []
+    label:
+      ja: 離職前2年間の雇用保険の算定月数
+      zh-Hans: 离职前2年内雇用保险有效月数
+      ko: 이직 전 2년간 고용보험 산정 개월
+      en: Qualifying insured months in 2 years before leaving
+  job_exception:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 特定理由等で離職前1年に6か月以上の要件を満たしますか？
+      zh-Hans: 符合特定离职情形且前1年有效参保满6个月吗？
+      ko: 특정 사유 등으로 전 1년에 6개월 이상 충족하나요?
+      en: Qualifying exception with 6 insured months in the prior year?
+  student:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 学生納付特例の対象校に通う国民年金第1号被保険者ですか？
+      zh-Hans: 是学生缓缴指定学校的国民年金第1号参保人吗？
+      ko: 대상 학교 재학 중인 국민연금 제1호 가입자인가요?
+      en: Category 1 pension member studying at an eligible school?
+  prior:
+    group: work
+    type: yen
+    options: []
+    label:
+      ja: 前年の本人所得
+      zh-Hans: 本人上年所得
+      ko: 본인 전년 소득
+      en: Your income last year
+  allowances:
+    group: work
+    type: yen
+    options: []
+    label:
+      ja: 学生特例の加算額（扶養人数×38万円＋社会保険料控除等）
+      zh-Hans: 学生特例追加额度（扶养人数×38万日元＋社保扣除等）
+      ko: 학생 특례 가산액(부양 수×38만 엔＋사회보험료 공제 등)
+      en: Student allowance additions (¥380,000 per dependent plus applicable deductions)
+  college:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 対象の高等教育機関に在学・進学予定ですか？
+      zh-Hans: 正在或计划就读指定高等教育机构吗？
+      ko: 대상 고등교육기관 재학 또는 진학 예정인가요?
+      en: Attending or entering a participating college?
+  education_ok:
+    group: work
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 家計・学業・在留等の条件を学校に確認済みで満たしますか？
+      zh-Hans: 已向学校确认满足家庭、学业和居留等要求吗？
+      ko: 학교에 확인한 가계·학업·체류 등 요건을 충족하나요?
+      en: Has the school confirmed financial, academic and residence requirements are met?
+  enrolled:
+    group: pension
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 現在、日本の公的年金に加入中ですか？
+      zh-Hans: 目前仍参加日本公共年金吗？
+      ko: 현재 일본 공적 연금에 가입 중인가요?
+      en: Still enrolled in a Japanese public pension?
+  pension_months:
+    group: pension
+    type: number
+    options: []
+    label:
+      ja: 請求する年金の有効月数（年金記録で確認）
+      zh-Hans: 拟申请年金的有效月数（查年金记录）
+      ko: 해당 연금 유효 개월(기록 참조)
+      en: Qualifying months in the claimed scheme (see pension record)
+  qualifies:
+    group: pension
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 老齢年金資格期間（通算10年）を満たしますか？
+      zh-Hans: 达到老龄年金资格期（合计10年）吗？
+      ko: 노령연금 자격 기간(합산 10년)을 충족하나요?
+      en: Met the 10-year total qualifying period?
+  entitled:
+    group: pension
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 過去に年金受給権がありましたか？
+      zh-Hans: 曾取得过年金领取权吗？
+      ko: 연금 수급권을 가진 적 있나요?
+      en: Ever had a pension entitlement?
+  window:
+    group: pension
+    type: bool
+    options:
+    - 'yes'
+    - 'no'
+    label:
+      ja: 資格喪失（当時国内住所ありならその後の住所喪失）から2年以内ですか？
+      zh-Hans: 丧失资格（当时有日本住所则从其后失去住所）起仍在2年内吗？
+      ko: 자격 상실(당시 일본 주소가 있으면 이후 주소 상실)부터 2년 이내인가요?
+      en: Within 2 years of losing coverage or subsequent loss of Japanese domicile if later?
+  partner:
+    group: pension
+    type: select
+    options:
+    - china
+    - korea
+    - listed
+    - none
+    label:
+      ja: 協定対象国の保険にも関係しますか？
+      zh-Hans: 你还涉及哪个协定国的保险？
+      ko: 다른 협정국 보험과 관련 있나요?
+      en: Also connected to coverage in an agreement country?
+choices:
+  employee:
+    ja: 会社員
+    zh-Hans: 公司职员
+    ko: 직장인
+    en: Employee
+  self:
+    ja: 自営業
+    zh-Hans: 自营业
+    ko: 자영업
+    en: Self-employed
+  student:
+    ja: 学生
+    zh-Hans: 学生
+    ko: 학생
+    en: Student
+  jobless:
+    ja: 離職中
+    zh-Hans: 待业
+    ko: 실직
+    en: Unemployed
+  other:
+    ja: その他
+    zh-Hans: 其他
+    ko: 기타
+    en: Other
+  low:
+    ja: 300万円未満
+    zh-Hans: 低于300万日元
+    ko: 300만 엔 미만
+    en: Under ¥3M
+  mid:
+    ja: 300万～800万円
+    zh-Hans: 300万～800万日元
+    ko: 300만~800만 엔
+    en: ¥3M–8M
+  high:
+    ja: 800万円超
+    zh-Hans: 超过800万日元
+    ko: 800만 엔 초과
+    en: Above ¥8M
+  citizen:
+    ja: 日本国籍
+    zh-Hans: 日本国籍
+    ko: 일본 국적
+    en: Japanese citizen
+  permanent:
+    ja: 永住（外国籍）
+    zh-Hans: 永住（外籍）
+    ko: 영주(외국인)
+    en: Foreign permanent resident
+  working:
+    ja: 就労（外国籍）
+    zh-Hans: 工作（外籍）
+    ko: 취업(외국인)
+    en: Work visa
+  study:
+    ja: 留学（外国籍）
+    zh-Hans: 留学（外籍）
+    ko: 유학(외국인)
+    en: Student visa
+  rent:
+    ja: 賃貸
+    zh-Hans: 租房
+    ko: 임대
+    en: Rent
+  own:
+    ja: 持ち家
+    zh-Hans: 自有
+    ko: 자가
+    en: Owned
+  loan:
+    ja: 住宅ローン
+    zh-Hans: 房贷
+    ko: 주택담보대출
+    en: Mortgage
+  japan:
+    ja: 国内
+    zh-Hans: 日本国内
+    ko: 일본
+    en: Japan
+  abroad:
+    ja: 国外
+    zh-Hans: 境外
+    ko: 해외
+    en: Abroad
+  national:
+    ja: 国保
+    zh-Hans: 国民健康保险
+    ko: 국민건강보험
+    en: National
+  none:
+    ja: なし
+    zh-Hans: 没有
+    ko: 없음
+    en: None
+  china:
+    ja: 中国
+    zh-Hans: 中国
+    ko: 중국
+    en: China
+  korea:
+    ja: 韓国
+    zh-Hans: 韩国
+    ko: 한국
+    en: Korea
+  listed:
+    ja: 他の協定国
+    zh-Hans: 其他协定国
+    ko: 다른 협정국
+    en: Other treaty country
+  'yes':
+    ja: はい
+    zh-Hans: 是
+    ko: 예
+    en: 'Yes'
+  'no':
+    ja: いいえ
+    zh-Hans: 否
+    ko: 아니요
+    en: 'No'

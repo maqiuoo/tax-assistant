@@ -1,0 +1,20 @@
+id: job
+category: work
+year: 2026
+sources:
+- job
+summary:
+  ja: 就職の意思と能力がある失業者に支給。原則離職前2年で被保険者期間12か月以上、特定理由等では前1年で6か月以上も可。
+  zh-Hans: 有求职意愿及工作能力的失业者，原则上离职前2年内参保满12个月，特定离职情形可按前1年满6个月。
+  ko: 구직 의사와 능력이 있는 실업자는 원칙상 이직 전 2년 중 12개월 이상, 특정 사유 등은 전 1년 중 6개월 이상 가입 시 대상입니다.
+  en: For able and willing jobseekers. Normally 12 insured months in 2 years before separation, or 6 in 1 year for qualifying exceptions.
+steps:
+  ja: 離職票を準備し、住所地のハローワークで求職申込みと受給資格確認。
+  zh-Hans: 准备离职票，到居住地的公共职业安定所登记求职并确认资格。
+  ko: 이직표를 준비해 관할 헬로워크에서 구직 신청과 자격 확인을 하세요.
+  en: Take separation papers to your local Hello Work office, register and verify eligibility.
+deadline:
+  ja: 受給期間は原則離職翌日から1年、早めに相談
+  zh-Hans: 领取期一般从离职次日起1年，尽早咨询
+  ko: 원칙상 이직 다음 날부터 1년간 수급, 조기 상담
+  en: Apply promptly. Benefit window generally 1 year from the day after separation

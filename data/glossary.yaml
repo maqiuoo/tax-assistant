@@ -1,0 +1,245 @@
+resident:
+  ja: 居住者
+  zh-Hans: 税务居民
+  ko: 거주자
+  en: Tax resident
+  aliases:
+  - 居住者判定
+  - 非居住者
+  - 税务居民
+  - 税收居民
+  - tax residence
+  - residency
+  - 거주자
+  locked: true
+  verified: false
+  source: resident
+basic:
+  ja: 基礎控除
+  zh-Hans: 基础扣除
+  ko: 기초공제
+  en: Basic deduction
+  aliases:
+  - 基础扣除
+  - 基本扣除
+  - basic deduction
+  locked: true
+  verified: false
+  source: basic
+spouse:
+  ja: 配偶者控除
+  zh-Hans: 配偶扣除
+  ko: 배우자 공제
+  en: Spouse deduction
+  aliases:
+  - 配偶
+  - 配偶者
+  - 夫妻
+  - spouse
+  - 배우자
+  locked: true
+  verified: false
+  source: spouse
+special:
+  ja: 配偶者特別控除
+  zh-Hans: 配偶特别扣除
+  ko: 배우자 특별공제
+  en: Special spouse deduction
+  aliases:
+  - 配偶特别
+  - 配偶者特別
+  - special spouse
+  locked: true
+  verified: false
+  source: special
+dependent:
+  ja: 扶養控除
+  zh-Hans: 扶养扣除
+  ko: 부양공제
+  en: Dependent deduction
+  aliases:
+  - 扶养
+  - 抚养
+  - 赡养
+  - 扶養
+  - 国外親族
+  - 海外亲属
+  - dependent
+  - 부양
+  locked: true
+  verified: false
+  source: dependent
+medical:
+  ja: 医療費控除
+  zh-Hans: 医疗费扣除
+  ko: 의료비 공제
+  en: Medical expense deduction
+  aliases:
+  - 看病
+  - 医疗
+  - 医药费
+  - 医療
+  - medical
+  - doctor
+  - 병원
+  - 의료비
+  locked: true
+  verified: false
+  source: medical
+donation:
+  ja: ふるさと納税
+  zh-Hans: 故乡纳税
+  ko: 고향 납세
+  en: Hometown donations
+  aliases:
+  - 寄附金控除
+  - 捐赠
+  - 故乡
+  - 捐款
+  - donation
+  - furusato
+  - 기부
+  locked: true
+  verified: false
+  source: donation
+social:
+  ja: 社会保険料控除
+  zh-Hans: 社会保险费扣除
+  ko: 사회보험료 공제
+  en: Social insurance premium deduction
+  aliases:
+  - 社保扣除
+  - 社会保险费
+  - 社保费
+  - 保険料控除
+  - premiums
+  locked: true
+  verified: false
+  source: social
+child:
+  ja: 児童手当
+  zh-Hans: 儿童津贴
+  ko: 아동수당
+  en: Child allowance
+  aliases:
+  - 孩子
+  - 育儿
+  - 儿童
+  - 児童
+  - 子供
+  - child
+  - kids
+  - 아동
+  - 아이
+  locked: true
+  verified: false
+  source: child
+birth:
+  ja: 出産育児一時金
+  zh-Hans: 生育一次性补助
+  ko: 출산육아 일시금
+  en: Childbirth lump sum
+  aliases:
+  - 分娩
+  - 生孩子
+  - 生育
+  - 出産
+  - birth
+  - pregnancy
+  - 출산
+  locked: true
+  verified: false
+  source: birth
+insurance:
+  ja: 国民健康保険
+  zh-Hans: 国民健康保险
+  ko: 국민건강보험
+  en: National health insurance
+  aliases:
+  - 国保
+  - 健康保险
+  - 医保
+  - 健康保険
+  - health insurance
+  - 건강보험
+  locked: true
+  verified: false
+  source: insurance
+job:
+  ja: 基本手当
+  zh-Hans: 失业基本津贴
+  ko: 구직급여
+  en: Unemployment benefit
+  aliases:
+  - 失业
+  - 失業
+  - 离职
+  - 雇用保険
+  - unemployment
+  - laid off
+  - 실업
+  locked: true
+  verified: false
+  source: job
+student:
+  ja: 学生納付特例
+  zh-Hans: 学生年金缓缴
+  ko: 학생 납부특례
+  en: Student pension deferral
+  aliases:
+  - 学生年金
+  - 学生纳付
+  - 学生納付
+  - student pension
+  - 학생 연금
+  locked: true
+  verified: false
+  source: student
+pension:
+  ja: 脱退一時金
+  zh-Hans: 退出年金一次性给付
+  ko: 탈퇴일시금
+  en: Lump-sum withdrawal
+  aliases:
+  - 退年金
+  - 退保
+  - 脱退
+  - 离日
+  - 回国
+  - withdrawal
+  - leaving japan
+  - 탈퇴
+  locked: true
+  verified: false
+  source: pension
+agreement:
+  ja: 社会保障協定
+  zh-Hans: 社会保障协定
+  ko: 사회보장협정
+  en: Social security agreements
+  aliases:
+  - 双重缴费
+  - 协定
+  - 協定
+  - 협정
+  - totalization
+  - agreement
+  locked: true
+  verified: false
+  source: agreement
+education:
+  ja: 高等教育の修学支援新制度
+  zh-Hans: 高等教育就学支援
+  ko: 고등교육 수학지원
+  en: Higher education support
+  aliases:
+  - 学费
+  - 大学
+  - 奖学金
+  - 教育
+  - tuition
+  - scholarship
+  - 등록금
+  locked: true
+  verified: false
+  source: education

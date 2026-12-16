@@ -1,0 +1,21 @@
+id: student
+category: pension
+year: 2026
+sources:
+- student
+summary:
+  ja: 対象校の学生本人の前年所得基準は128万円＋扶養親族等の数×38万円＋社会保険料控除等。承認期間は追納しないと年金額に反映されません。
+  zh-Hans: 指定学校学生本人上年所得标准为128万日元＋扶养亲属等人数×38万日元＋社保费扣除等。缓缴期间未补缴不计入年金额。
+  ko: 대상 학교 학생의 전년 소득 기준은 128만 엔＋부양가족 수×38만 엔＋사회보험료 공제 등입니다. 추납하지 않으면 연금액에 반영되지 않습니다.
+  en: Prior income limit in ten-thousand yen units is 128 plus 38 per dependent plus applicable deductions. Deferred months only increase payments
+    if repaid.
+steps:
+  ja: 学生証の写し又は在学証明書を添えて市区町村か年金事務所に申請。
+  zh-Hans: 附学生证复印件或在读证明向市区町村或年金事务所申请。
+  ko: 학생증 사본 또는 재학증명서를 첨부해 지자체나 연금사무소에 신청하세요.
+  en: Submit a student ID copy or enrollment certificate at the municipality or pension office.
+deadline:
+  ja: 年度ごとに申請。遡及は原則申請月の2年1か月前まで
+  zh-Hans: 每年度申请，一般可追溯至申请月前2年1个月
+  ko: 매년 신청, 원칙상 신청월 2년 1개월 전까지 소급
+  en: Apply each fiscal year. Generally up to 2 years and 1 month retroactively

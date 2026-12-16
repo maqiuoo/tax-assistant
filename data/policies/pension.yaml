@@ -1,0 +1,21 @@
+id: pension
+category: pension
+year: 2026
+sources:
+- pension
+summary:
+  ja: 日本国籍・国内住所がなく公的年金を脱退済みで対象期間6か月以上。老齢年金の資格期間10年未満で年金受給権歴がない等が条件。
+  zh-Hans: 非日本籍、无日本住所、已退公共年金且有效期间满6个月，老龄年金资格期不足10年且从未取得年金领取权等可核查一次性给付。
+  ko: 외국 국적으로 일본 주소 없이 공적 연금 탈퇴 후 대상 기간 6개월 이상, 노령연금 자격 기간 10년 미만, 수급권 이력 없음 등이 조건입니다.
+  en: Non-Japanese nationals no longer enrolled or domiciled in Japan need at least 6 qualifying months, less than 10 qualifying years and no
+    past pension entitlement.
+steps:
+  ja: 年金事務所で通算への影響と添付書類を確認し、日本年金機構へ請求書を送付。
+  zh-Hans: 向年金事务所核实对缴费期合算的影响与所需附件，向日本年金机构寄送请求书。
+  ko: 연금사무소에서 기간 합산 영향과 서류를 확인하고 일본연금기구에 청구서를 보내세요.
+  en: Check totalization consequences and attachments with a pension office. Send the claim form to Japan Pension Service.
+deadline:
+  ja: 資格喪失から2年以内。当時国内住所があればその後初めて住所を失った日から起算
+  zh-Hans: 丧失资格起2年内。当时仍有日本住所则从其后首次失去住所之日起算
+  ko: 자격 상실부터 2년 이내. 당시 일본 주소가 있으면 이후 첫 주소 상실일부터 계산
+  en: Within 2 years of losing coverage or first subsequent loss of domicile if still domiciled then

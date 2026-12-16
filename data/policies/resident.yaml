@@ -1,0 +1,22 @@
+id: resident
+category: tax
+year: 2026
+sources:
+- resident
+- filing
+summary:
+  ja: 国内に住所（生活の本拠）又は引き続き1年以上の居所があれば原則居住者。非居住者は国内源泉所得のみ課税。
+  zh-Hans: 生活中心在日本或连续在日本有居所满1年，原则上属于居民。非居民仅就日本来源所得纳税。
+  ko: 일본에 생활 근거지가 있거나 계속 1년 이상 거소가 있으면 원칙상 거주자입니다. 비거주자는 국내 원천소득만 과세됩니다.
+  en: A domicile in Japan or a continuous stay of at least 1 year generally makes you a resident. Nonresidents are taxed on Japan-source income
+    only.
+steps:
+  ja: 入出国日と生活拠点の記録を整理し、税務署で区分を確認。
+  zh-Hans: 整理出入境和生活据点记录，到税务署确认身份分类。
+  ko: 출입국 및 생활 근거지 기록을 정리해 세무서에 확인하세요.
+  en: Bring travel and domicile records to the tax office to confirm your status.
+deadline:
+  ja: 申告前に確認
+  zh-Hans: 申报前确认
+  ko: 신고 전 확인
+  en: Check before filing

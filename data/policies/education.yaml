@@ -1,0 +1,21 @@
+id: education
+category: work
+year: 2026
+sources:
+- education
+summary:
+  ja: 対象校の学生に授業料減免等。扶養する子が3人以上の多子世帯では一定額まで所得制限なし。学業等の要件あり。
+  zh-Hans: 面向指定院校学生减免学费等。扶养子女3人以上的多子家庭在限额内无所得限制，另有学业等要求。
+  ko: 대상 학교 등록금 등을 감면합니다. 부양 자녀 3명 이상은 한도 내 소득 제한이 없습니다. 학업 등 요건이 있습니다.
+  en: Fee relief at participating institutions. Families with 3 or more dependent children have no income test for capped fee relief. Academic
+    and other criteria apply.
+steps:
+  ja: 学校の奨学金窓口で対象校・家計書類・学業要件を確認し申請。
+  zh-Hans: 向学校奖学金窗口确认院校资格、家计材料和学业条件后申请。
+  ko: 학교 장학금 창구에서 대상 학교, 가계 서류 및 학업 요건을 확인하고 신청하세요.
+  en: Ask the school aid office about participating schools, financial documents and academic criteria, then apply.
+deadline:
+  ja: 学校の募集期間内
+  zh-Hans: 校方受理期内
+  ko: 학교 모집 기간 내
+  en: During the school application window

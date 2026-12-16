@@ -1,0 +1,20 @@
+id: birth
+category: family
+year: 2026
+sources:
+- birth
+summary:
+  ja: 妊娠85日以上での出産時に日本の公的医療保険に加入していれば出産費用を補助。
+  zh-Hans: 怀孕满85天后分娩且当时参加日本公共医疗保险，可获生育费用补助。
+  ko: 임신 85일 이상 출산 시 일본 공적 의료보험 가입자에게 출산비를 지원합니다.
+  en: Helps cover birth after at least 85 days of pregnancy with Japanese public health insurance at delivery.
+steps:
+  ja: 施設で直接支払制度と合意文書を確認。利用できない場合は保険者へ申請方法を照会。
+  zh-Hans: 在分娩机构确认直接支付制度及协议书。如无法使用，向保险机构查询申领手续。
+  ko: 병원에서 직접 지불과 합의서를 확인하고 이용 불가 시 보험자에 신청법을 문의하세요.
+  en: Ask the clinic about direct payment and its consent form. Otherwise request claim instructions from your insurer.
+deadline:
+  ja: 出産翌日から2年以内
+  zh-Hans: 分娩次日起2年内
+  ko: 출산 다음 날부터 2년 이내
+  en: Within 2 years from the day after delivery

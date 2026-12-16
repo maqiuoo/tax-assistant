@@ -1,0 +1,92 @@
+{
+  "resident": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+    "sha256": "598d73a66f7028b7d8fd5f18d53f474db1bb01a60db8e7d793afe7e4a3f3754c",
+    "fetched": "2026-12-16"
+  },
+  "basic": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+    "sha256": "ae308a276853769dac372bfd01c4e3a111f3151e69c7e811f453533d1b3e99f0",
+    "fetched": "2026-12-16"
+  },
+  "spouse": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm",
+    "sha256": "070a933f772d7a392f51b1a14a61d106c12ecf884ada17b056c9e73ba7e78d6b",
+    "fetched": "2026-12-16"
+  },
+  "special": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm",
+    "sha256": "ba4c3f2c9616011f3c0048b23436c5e107d0fd59fda73f4c00a984f230edc7e9",
+    "fetched": "2026-12-16"
+  },
+  "dependent": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm",
+    "sha256": "0e5bc4e46ab5c3eed6f2c2417567c53270cacc820b347c1e123ca8eb4790876d",
+    "fetched": "2026-12-16"
+  },
+  "abroad": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180_qa.htm",
+    "sha256": "7bab9624d7c789b26d4ca5d9152d23a8d77e1966e1fce6bdbb28bcfc6b480c62",
+    "fetched": "2026-12-16"
+  },
+  "medical": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
+    "sha256": "6c3dda9433440dd2444133a32b074dbc9ceca80595f5d3b45306c2d1b5e665ff",
+    "fetched": "2026-12-16"
+  },
+  "donation": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm",
+    "sha256": "869f9b83a5a135edc3815ea16da7d13c2d0d9f7349179dccd9df7b2acba29bf6",
+    "fetched": "2026-12-16"
+  },
+  "social": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+    "sha256": "0934debf3e9bbe395668f64e50effc39a5d01b9dbc668a29d6276e72ec44b670",
+    "fetched": "2026-12-16"
+  },
+  "child": {
+    "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+    "sha256": "e804f768fc7e1d2cc5a3d5c220c92950e3d72649ecff0af44dead563c138fc30",
+    "fetched": "2026-12-16"
+  },
+  "birth": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shussan/index.html",
+    "sha256": "65d6b8a63fbcbbc45090ea53bb459e15a51907c939a3b4dba09a70c30d467ce3",
+    "fetched": "2026-12-16"
+  },
+  "job": {
+    "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html",
+    "sha256": "fb9b6d29e1c6080d1cd335f001c195bec9c0a1f5e71ec09ee1d8ce326067f51a",
+    "fetched": "2026-12-16"
+  },
+  "student": {
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
+    "sha256": "69eaf78d629c469cc17e8f1e1f699daf9ae869b219b691940e55f6eda099695e",
+    "fetched": "2026-12-16"
+  },
+  "pension": {
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html",
+    "sha256": "6733078f8d86866e632aa75d458907cf4604b249d969f9907f068a9ce604de20",
+    "fetched": "2026-12-16"
+  },
+  "agreement": {
+    "url": "https://www.nenkin.go.jp/service/shaho-kyotei/kunibetsu/kyoteitimesystem.html",
+    "sha256": "1b7ece6ca142d1e9c2ed33529fa83e45b8bfbbc6e2f97f46fb5afff9fe9619af",
+    "fetched": "2026-12-16"
+  },
+  "education": {
+    "url": "https://www.mext.go.jp/a_menu/koutou/hutankeigen/index.htm",
+    "sha256": "6673049832fd83de3cbd30d8f40c82fa78d4424fe774689e5247cb7c3d98e20d",
+    "fetched": "2026-12-16"
+  },
+  "insurance": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/koukikourei/index_00002.html",
+    "sha256": "88434786ecde92c79367672b52caaaa1c4c837b0eb2a5c8f0b9684709f13f20f",
+    "fetched": "2026-12-16"
+  },
+  "filing": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+    "sha256": "e775babae9bfeadd648f382a16ed0d49b2daf4ca63b0bd6d76424a2dd41617c0",
+    "fetched": "2026-12-16"
+  }
+}

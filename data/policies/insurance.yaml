@@ -1,0 +1,20 @@
+id: insurance
+category: health
+year: 2026
+sources:
+- insurance
+summary:
+  ja: 他の公的医療保険に加入していない住民が原則対象。適用除外に注意。
+  zh-Hans: 原则上覆盖未参加其他公共医保的居民，须核对除外情形。
+  ko: 다른 공적 의료보험이 없는 주민이 원칙상 대상입니다. 적용 제외를 확인하세요.
+  en: Generally covers residents without other public health coverage. Exclusions apply.
+steps:
+  ja: 市区町村の国保窓口で資格と必要書類を確認し加入届を提出。
+  zh-Hans: 向市区町村国保窗口确认资格及材料后提交参保登记。
+  ko: 시구정촌 국보 창구에서 자격과 서류를 확인하고 가입 신고하세요.
+  en: Check eligibility and documents at the municipal insurance desk, then submit enrollment.
+deadline:
+  ja: 転入・資格喪失時に自治体で確認
+  zh-Hans: 迁入或退保时向自治体确认期限
+  ko: 전입·자격 상실 시 지자체에 확인
+  en: Check locally on moving or losing coverage

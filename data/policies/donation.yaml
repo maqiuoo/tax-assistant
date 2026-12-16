@@ -1,0 +1,21 @@
+id: donation
+category: tax
+year: 2026
+sources:
+- donation
+- filing
+summary:
+  ja: 自治体への対象寄附のうち2000円超の部分は上限内で所得税・住民税の控除対象。
+  zh-Hans: 向自治体的合规捐赠超过2000日元的部分，在上限内可抵扣所得税及住民税。
+  ko: 지자체 대상 기부액 중 2000엔 초과분은 한도 내 소득세와 주민세 공제 대상입니다.
+  en: Eligible municipal donations above ¥2000 may reduce income and resident taxes up to limits.
+steps:
+  ja: 寄附の証明を集め税務署へ申告。確定申告するとワンストップ特例は無効のため全件記載。
+  zh-Hans: 收集捐赠凭证向税务署申报。确定申报会使一站式特例失效，须列入全部捐赠。
+  ko: 기부 증명을 모아 세무서에 신고하세요. 확정신고 시 원스톱 특례는 무효이므로 모두 기재하세요.
+  en: Collect donation certificates and file with the tax office. Filing cancels one-stop treatment, so include all donations.
+deadline:
+  ja: 確定申告期限は原則翌年3月15日
+  zh-Hans: 确定申报期限原则为次年3月15日
+  ko: 확정신고 원칙상 다음 해 3월 15일
+  en: Ordinary filing deadline March 15 (month 3) of the following year

@@ -1,0 +1,24 @@
+id: special
+category: tax
+year: 2026
+sources:
+- special
+- abroad
+- filing
+summary:
+  ja: 本人所得1000万円以下、同一生計の配偶者所得62万円超133万円以下等で段階的に控除。相互適用不可。
+  zh-Hans: 本人所得不超过1000万日元、共同生计配偶所得超过62万且不超过133万日元等，按档扣除。夫妻不可互用。
+  ko: 본인 소득 1000만 엔 이하, 생계를 같이하는 배우자 소득 62만 엔 초과 133만 엔 이하 등일 때 차등 공제합니다. 상호 적용은 불가합니다.
+  en: Graduated deduction. In ten-thousand yen units your income must be at most 1000 and your spouse’s over 62 up to 133. Shared finances required.
+    No mutual claims.
+steps:
+  ja: 年末調整又は確定申告。国外親族は親族関係書類・送金関係書類と日本語訳を準備。該当時は留学等の証明も確認。
+  zh-Hans: 通过单位年末调整或税务署确定申报。境外亲属准备亲属关系和汇款材料、外文附日译，视情况补留学等证明。
+  ko: 직장 연말정산 또는 확정신고 시 해외 가족은 친족 관계 및 송금 서류에 일본어 번역을 첨부하고 필요시 유학 증명도 확인하세요.
+  en: Use employer adjustment or tax filing. For family abroad, prepare relationship and remittance documents with Japanese translations and any
+    required study evidence.
+deadline:
+  ja: 確定申告期限は原則翌年3月15日
+  zh-Hans: 确定申报期限原则为次年3月15日
+  ko: 확정신고 원칙상 다음 해 3월 15일
+  en: Ordinary filing deadline March 15 (month 3) of the following year
