@@ -91,25 +91,39 @@ MARITAL_REPLY = re.compile(
 )
 
 
+def marital_reply(message):
+    # A second mention anywhere can qualify or correct a direct answer, even
+    # when it is part of a longer sentence such as "I got married last month".
+    # Exclude "a single <noun>" when checking for conflicting statuses.
+    context = re.sub(r"\ba\s+single(?=\s+\w)", "", message, flags=re.I)
+    mentions = re.findall(
+        r"\b(?:single|(?:un|re)?married|marriage|divorced?|widow(?:ed|er)?|separated)\b",
+        context,
+        re.I,
+    )
+    if len(mentions) != 1:
+        return None
+    clauses = re.split(r"[.!;]+|,\s*(?=my\b)|,?\s+and\s+", message, flags=re.I)
+    for clause in clauses:
+        reply = MARITAL_REPLY.fullmatch(clause.strip())
+        if not reply:
+            continue
+        married = bool(reply["affirmative"])
+        prefix = reply["prefix"]
+        if not prefix or (prefix.lower() == "yes") == married:
+            return married
+    return None
+
+
 def candidates(message, field):
     values = {}
     for key, patterns in PATTERNS.items():
         hits = [v for v, p in patterns.items() if re.search(p, message, re.I)]
         if len(hits) == 1:
             values[key] = hits[0]
-    # A status ends its clause. An adjective in "single income" does not.
-    # Include possible corrections in the ambiguity check before accepting a reply.
-    clauses = re.split(r"[.!;]+|,\s*(?=my\b)|,?\s+and\s+", message, flags=re.I)
-    replies = [
-        clause.strip()
-        for clause in clauses
-        if re.search(r"\b(?:unmarried|married|single)\s*$", clause, re.I)
-    ]
-    if len(replies) == 1 and (reply := MARITAL_REPLY.fullmatch(replies[0])):
-        married = bool(reply["affirmative"])
-        prefix = reply["prefix"]
-        if not prefix or (prefix.lower() == "yes") == married:
-            values["married"] = married
+    married = marital_reply(message)
+    if married is not None:
+        values["married"] = married
     if field in FIELDS and FIELDS[field]["type"] in ("number", "yen"):
         value = amount(message)
         if value is not None:

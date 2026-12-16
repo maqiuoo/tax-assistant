@@ -114,6 +114,8 @@ def test_marital_status(message, married):
         "I'm married. I'm single.",
         "I’m married. Actually, I’m single.",
         "I'm single. Correction: I'm legally married.",
+        "I’m single. Actually, I got married last month.",
+        "I'm married. Actually, I got divorced last month.",
     ],
 )
 def test_uncertain_marital_status(message):
