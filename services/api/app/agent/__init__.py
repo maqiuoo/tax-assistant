@@ -97,18 +97,19 @@ def candidates(message, field):
         hits = [v for v, p in patterns.items() if re.search(p, message, re.I)]
         if len(hits) == 1:
             values[key] = hits[0]
-    # Each sentence can contain a separate fact. Ignore conflicting answers.
-    statuses = set()
-    for clause in re.split(r"[.!;]+|,\s*(?=my\b)|,?\s+and\s+", message, flags=re.I):
-        reply = MARITAL_REPLY.fullmatch(clause.strip())
-        if not reply:
-            continue
-        married = bool(reply["affirmative"])
-        prefix = reply["prefix"]
-        if not prefix or (prefix.lower() == "yes") == married:
-            statuses.add(married)
-    if len(statuses) == 1:
-        values["married"] = statuses.pop()
+    # Count before parsing clauses so an unrecognized correction cannot be
+    # discarded while retaining a superseded answer.
+    mentions = re.findall(r"\b(?:unmarried|married|single)\b", message, re.I)
+    if len(mentions) == 1:
+        for clause in re.split(r"[.!;]+|,\s*(?=my\b)|,?\s+and\s+", message, flags=re.I):
+            reply = MARITAL_REPLY.fullmatch(clause.strip())
+            if not reply:
+                continue
+            married = bool(reply["affirmative"])
+            prefix = reply["prefix"]
+            if not prefix or (prefix.lower() == "yes") == married:
+                values["married"] = married
+            break
     if field in FIELDS and FIELDS[field]["type"] in ("number", "yen"):
         value = amount(message)
         if value is not None:
