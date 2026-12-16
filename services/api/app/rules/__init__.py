@@ -157,12 +157,12 @@ class Rules2026:
 
     def job(self):
         c = self.check
+        # The exception answer already confirms six insured months in the last year.
+        # A known two-year total below six rules out both routes.
+        if self.p.job_months is not None and self.p.job_months < 6:
+            return combine(c("seeking"), c("job_months", "≥", 6))
         return combine(
-            c("seeking"),
-            either(
-                c("job_months", "≥", 12),
-                combine(c("job_months", "≥", 6), c("job_exception")),
-            ),
+            c("seeking"), either(c("job_months", "≥", 12), c("job_exception"))
         )
 
     def student(self):

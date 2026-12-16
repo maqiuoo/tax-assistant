@@ -41,6 +41,8 @@
 - {"id":"insurance","status":"yes","profile":{"domicile":true,"excluded":false,"insurance":"none"}}
 - {"id":"insurance","status":"no","profile":{"domicile":true,"excluded":false,"insurance":"employee"}}
 - {"id":"job","status":"yes","profile":{"seeking":true,"job_months":12}}
+- {"id":"job","status":"yes","profile":{"seeking":true,"job_exception":true}}
+- {"id":"job","status":"unknown","profile":{"seeking":true,"job_exception":false}}
 - {"id":"job","status":"no","profile":{"seeking":true,"job_months":5}}
 - {"id":"job","status":"yes","profile":{"seeking":true,"job_months":6,"job_exception":true}}
 - {"id":"job","status":"unknown","profile":{"seeking":true,"job_months":11}}
