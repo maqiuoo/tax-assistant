@@ -67,8 +67,8 @@ PATTERNS = {
         "jobless": "失业|失業|unemployed|실업",
     },
     "married": {
-        True: r"已婚|結婚して(?:います|いる)|(?:^(?:yes[,\s]+)?|\bi(?:\s+am|['’]m)\s+)(?:legally\s+)?married\b|기혼|配偶(和|在|没有|无)|배우자가",
-        False: r"未婚|独身|結婚して(?:いません|いない|ません|ない)|\b(?:unmarried|not (?:legally )?married|single)\b|미혼",
+        True: r"已婚|結婚して(?:います|いる)|기혼|配偶(和|在|没有|无)|배우자가",
+        False: r"未婚|独身|結婚して(?:いません|いない|ません|ない)|미혼",
     },
     "spouse_income": {
         0: "配偶(者)?(没有收入|无收入|の所得はゼロ)|spouse has no income|배우자 소득 없음"
@@ -81,12 +81,27 @@ PATTERNS = {
 }
 
 
+# Match a direct answer, not a clause inside a question or a statement of doubt.
+MARITAL_REPLY = re.compile(
+    r"(?:(?P<prefix>yes|no)\b[,.!\s]+)?"
+    r"(?:i(?:\s+am|['’]m)\s+)?"
+    r"(?:(?P<affirmative>(?:legally\s+)?married)|unmarried|not\s+(?:legally\s+)?married|single)"
+    r"[.!]*",
+    re.I,
+)
+
+
 def candidates(message, field):
     values = {}
     for key, patterns in PATTERNS.items():
         hits = [v for v, p in patterns.items() if re.search(p, message, re.I)]
         if len(hits) == 1:
             values[key] = hits[0]
+    if reply := MARITAL_REPLY.fullmatch(message):
+        married = bool(reply["affirmative"])
+        prefix = reply["prefix"]
+        if not prefix or (prefix.lower() == "yes") == married:
+            values["married"] = married
     if field in FIELDS and FIELDS[field]["type"] in ("number", "yen"):
         value = amount(message)
         if value is not None:

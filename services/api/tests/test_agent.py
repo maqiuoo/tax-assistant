@@ -99,6 +99,23 @@ def test_marital_status(message, married):
     assert turn.profile.married is None
 
 
+@pytest.mark.parametrize(
+    "message",
+    [
+        "I don’t know if I’m legally married",
+        "I am not sure if I am single",
+        "I'm married?",
+        "I'm married, I think",
+        "No, I'm married",
+        "If I'm married, what changes?",
+    ],
+)
+def test_uncertain_marital_status(message):
+    turn = chat(field="married", message=message)
+    assert turn.suggestion is None
+    assert turn.profile.married is None
+
+
 def test_validation():
     for body in (
         {"message": "ＡＢ１２３４５６７８ＣＤ"},
