@@ -180,6 +180,7 @@ def search(message):
         "premiums",
         "pension",
         "national",
+        "public",
     }
     words = [
         w
