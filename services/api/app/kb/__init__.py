@@ -83,6 +83,14 @@ def index():
 
 def search(message):
     query = normalize(message)
+    # A question about deducting a public premium is more specific than the
+    # insurance program's name. "Premiums" alone can also refer to deferral.
+    if re.search(r"\bdeduct(?:ing|ion|ions|ible|ed)?\b", query) and re.search(
+        r"\b(?:social insurance|national health insurance|pension(?: insurance)?) "
+        r"(?:premiums?|contributions?)\b",
+        query,
+    ):
+        return "social"
     exact = [
         (len(term), k)
         for k in POLICIES
@@ -95,11 +103,6 @@ def search(message):
     ]
     if exact:
         return max(exact)[1]
-    # "Pension premiums" may also refer to deferral. Require a deduction cue.
-    if re.search(r"\bpension (?:insurance )?premiums?\b", query) and re.search(
-        r"\bdeduct(?:ing|ion|ions|ible|ed)?\b", query
-    ):
-        return "social"
     # Generic benefit types are insufficient evidence even if just one entry uses them.
     generic = {
         "allowance",
