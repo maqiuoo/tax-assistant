@@ -139,9 +139,12 @@ def search(message):
         direct_question or match in (None, "insurance") or family_member
     ) and asks_about_premium_deduction(query):
         return "social"
-    # With an unsupported plan present require an explicit policy name.
-    # Occupation words in the remaining text are not evidence of a policy.
+    # After removing private plans, require evidence beyond occupation.
     if excluded_plans and (not match or family_member):
+        if re.search(r"\bstudents?\b", query) and re.search(
+            r"\bdefer(?:ring|ral)? (?:my |the )?(?:national )?pension\b", query
+        ):
+            return "student"
         return None
     if match:
         return match

@@ -54,6 +54,8 @@
 - [en, "Can I deduct life insurance premiums?", null]
 - [en, "Are private pension contributions deductible?", null]
 - [en, "As a student, are private pension contributions deductible?", null]
+- [en, "I have a private pension. Can I defer my national pension premiums as a student?", student]
+- [en, "As a student, can I defer my private pension contributions?", null]
 - [en, "Can I deduct my spouse's private pension premiums?", null]
 - [en, "Can I deduct my national pension premiums if I have a private pension?", social]
 - [en, "I have a private pension. How do I claim the national pension premium deduction?", social]
