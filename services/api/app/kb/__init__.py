@@ -95,7 +95,7 @@ def asks_about_premium_deduction(query, *, direct_only, require_public):
     )
     source = (
         rf" from {owner}"
-        r"(?:(?:(?:private|national|public) )?pension|salary|paycheck|payroll|wages|pay)\b"
+        r"(?:(?:(?:national|public) )?pension|plan|salary|paycheck|payroll|wages|pay)\b"
     )
     # "Deduct premiums from pay" asks about collection. "Deduct premiums
     # withheld from pay" asks about the tax treatment of collected premiums.
@@ -115,15 +115,19 @@ def asks_about_premium_deduction(query, *, direct_only, require_public):
 
 def search(message):
     query = normalize(message)
-    excluded_plans = re.search(
+    # Exclude unsupported plan names before ranking terms. Keep the noun
+    # in payment-source phrases such as "from my private pension".
+    query, excluded_plans = re.subn(
         r"\b(?:private|personal|individual|corporate|occupational|foreign|overseas)"
-        r"(?:[ -](?:japanese|retirement|company|sector|supplementary))*[ -]pensions?\b",
+        r"(?:[ -](?:japanese|retirement|company|sector|supplementary|public|national))*[ -]pensions?\b",
+        "plan",
         query,
     )
     exact = [
         (len(term), k, term)
         for k in POLICIES
         for term in terms(k)
+        if not (excluded_plans and term.startswith("pension "))
         if (
             re.search(r"\b" + re.escape(term) + r"\b", query)
             if term.isascii()
@@ -146,9 +150,6 @@ def search(message):
     # Preserve compound Japanese words for the full-text fallback.
     original_query = query
     query = query.replace("国民年金", "national pension")
-    if excluded_plans and match == "social" and term.startswith("pension "):
-        match = None
-        competing_policy = False
     if asks_about_premium_deduction(
         query, direct_only=competing_policy, require_public=bool(excluded_plans)
     ):
