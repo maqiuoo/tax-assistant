@@ -82,12 +82,13 @@ def index():
 
 
 def asks_about_premium_deduction(query):
+    owner = r"(?:my |our |the )?(?:[a-z]+['’]s )?"
     premium = (
         r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
         r"(?:premiums?|contributions?)"
     )
     return re.search(
-        rf"\b(?:deduct|deductions? (?:for|on|of)) (?:my |our |the )?{premium}\b|"
+        rf"\b(?:deduct|deductions? (?:for|on|of)) {owner}{premium}\b|"
         rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b",
         query,
     )
@@ -104,7 +105,7 @@ def search(message):
         query,
     )
     exact = [
-        (len(term), k)
+        (len(term), k, term)
         for k in POLICIES
         for term in terms(k)
         if (
@@ -113,10 +114,13 @@ def search(message):
             else term in query
         )
     ]
-    # Only refine an insurance program match. Keep explicitly named policies
-    # when the user mentions paying or deducting premiums as background.
-    match = max(exact)[1] if exact else None
-    if match in (None, "insurance") and asks_about_premium_deduction(query):
+    # A single English alias like "spouse" may just identify the payer.
+    # Keep explicit policy names ahead of incidental premium mentions.
+    _, match, term = max(exact, default=(0, None, ""))
+    single_alias = term.isascii() and " " not in term
+    if (match in (None, "insurance") or single_alias) and asks_about_premium_deduction(
+        query
+    ):
         return "social"
     if match:
         return match
