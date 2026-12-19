@@ -58,6 +58,8 @@
 - [en, "As a student, are private pension contributions deductible?", null]
 - [en, "As a student, are private pension contributions deductible", null]
 - [en, "I have a private pension. Can I defer my national pension premiums as a student?", student]
+- [en, "I have a private pension. Can I defer 国民年金 as a student?", student]
+- [en, "How do I claim 社会保険料控除 if I have a private pension?", social]
 - [en, "As a student, can I defer my private pension contributions?", null]
 - [en, "I have a private pension. Can I defer pension contributions to that plan as a student?", null]
 - [en, "My plan is a private pension. Can I deduct pension premiums for it?", null]

@@ -8,6 +8,7 @@ from sqlalchemy.pool import StaticPool
 
 from ..models import (
     FIELDS,
+    LANGS,
     POLICIES,
     QUESTIONS,
     SOURCES,
@@ -135,6 +136,13 @@ def search(message):
     _, match, term = max(exact, default=(0, None, ""))
     family_member = term in {"spouse", "dependent", "child", "kids"}
     competing_policy = match not in (None, "insurance") and not family_member
+    # Keep original glossary matches, then normalize the Japanese program
+    # name for English questions that quote it verbatim.
+    if match == "social" and any(
+        term == normalize(TERMS[match][lang]) for lang in LANGS
+    ):
+        return match
+    query = query.replace("国民年金", "national pension")
     public_plan = re.search(
         r"\b(?:national pension|social insurance|national health insurance)\b", query
     )
