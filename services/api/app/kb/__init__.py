@@ -93,25 +93,22 @@ def asks_about_premium_deduction(query, *, direct_only, require_public):
         rf"(?:social insurance|national health insurance|{pension}(?: insurance)?) "
         r"(?:premiums?|contributions?)"
     )
-    collection = (
-        rf"(?: deducted| withheld| deductions?)? from {owner}"
+    source = (
+        rf" from {owner}"
         r"(?:(?:(?:private|national|public) )?pension|salary|paycheck|payroll|wages|pay)\b"
     )
-    # Keep the tax predicate in "premiums withheld from my pay are deductible".
-    # Collection alone doesn't establish a tax question.
-    query = re.sub(
-        rf"\b({premium}){collection}(?= (?:(?:is|are) )?(?:tax[ -])?deductible\b)",
-        r"\1",
-        query,
+    # "Deduct premiums from pay" asks about collection. "Deduct premiums
+    # withheld from pay" asks about the tax treatment of collected premiums.
+    request = (
+        rf"(?:deduct|(?:claim (?:a |the )?(?:tax )?)?deductions? (?:for|on|of)) "
+        rf"{owner}{premium}\b(?!{source})"
     )
-    if re.search(rf"\b{premium}{collection}", query):
-        return False
-    request = rf"(?:deduct|(?:claim (?:a |the )?(?:tax )?)?deductions? (?:for|on|of)) {owner}{premium}\b"
     if direct_only:
         return re.search(rf"\b(?:can|could|may|do|should) (?:i|we) {request}", query)
     return re.search(
         rf"\b{request}|"
-        rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b",
+        rf"\b{premium}(?:(?: deducted| withheld)?{source})? "
+        rf"(?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b(?!{source})",
         query,
     )
 
