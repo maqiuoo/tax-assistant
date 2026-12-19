@@ -98,7 +98,7 @@ def search(message):
     query = normalize(message)
     # Exclude only the unsupported plan name. Another phrase in the same
     # question may explicitly ask about a public program.
-    query = re.sub(
+    query, excluded_plans = re.subn(
         r"\b(?:private|personal|individual|corporate|occupational|foreign|overseas)"
         r"(?:[ -](?:japanese|retirement|company|sector|supplementary))*[ -]pensions?\b",
         " ",
@@ -122,6 +122,10 @@ def search(message):
         query
     ):
         return "social"
+    # With an unsupported plan present require an explicit policy name.
+    # Occupation words in the remaining text are not evidence of a policy.
+    if excluded_plans and (not match or family_member):
+        return None
     if match:
         return match
     # Generic benefit types are insufficient evidence even if just one entry uses them.

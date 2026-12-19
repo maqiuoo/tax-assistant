@@ -153,18 +153,14 @@ async def respond(req):
     )
     focus = search(message) if message else None
     suggestion = candidates(message, req.field) if message else None
-    if (
-        focus
-        and suggestion
-        and (
-            suggestion.model_fields_set == {"work"}
-            or re.search(
-                r"\?|^(?:how|what|can|does|do|is|where|when)\b|如何|怎么|吗|ですか|ますか|나요",
-                message,
-                re.I,
-            )
-        )
-    ):
+    # An unsupported question should still receive the verification fallback.
+    # A mention of the user's occupation in it isn't a request to save it.
+    question = re.search(
+        r"\?|^(?:how|what|can|does|do|is|are|where|when)\b|如何|怎么|吗|ですか|ますか|나요",
+        message,
+        re.I,
+    )
+    if suggestion and (question or (focus and suggestion.model_fields_set == {"work"})):
         suggestion = None
     if suggestion:
         focus = None
