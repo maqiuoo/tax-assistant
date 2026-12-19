@@ -95,6 +95,11 @@ def search(message):
     ]
     if exact:
         return max(exact)[1]
+    # "Pension premiums" may also refer to deferral. Require a deduction cue.
+    if re.search(r"\bpension (?:insurance )?premiums?\b", query) and re.search(
+        r"\bdeduct(?:ing|ion|ions|ible|ed)?\b", query
+    ):
+        return "social"
     # Generic benefit types are insufficient evidence even if just one entry uses them.
     generic = {
         "allowance",
@@ -104,6 +109,9 @@ def search(message):
         "credit",
         "insurance",
         "premium",
+        "premiums",
+        "pension",
+        "national",
     }
     words = [
         w
