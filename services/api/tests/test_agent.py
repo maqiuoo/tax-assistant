@@ -141,6 +141,13 @@ def test_combined_marital_status(separator):
     assert turn.profile.married is None and turn.profile.spouse_income is None
 
 
+def test_work_reply_with_do_as_main_verb():
+    turn = chat(message="I'm a student, do part-time work, and live in Tokyo")
+    assert turn.suggestion.work == "student"
+    assert turn.suggestion.prefecture == "東京都"
+    assert chat(message="As a student, do I qualify for a grant").suggestion is None
+
+
 def test_japanese_work_reply():
     turn = chat(field="work", message="会社員ですから、平日に働きます。")
     assert turn.suggestion.work == "employee"
