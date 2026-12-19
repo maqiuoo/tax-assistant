@@ -127,13 +127,17 @@ def search(message):
             else term in query
         )
     ]
-    # A family member may just identify the payer. Other policy terms
-    # such as "unemployment" retain their usual priority.
+    # Prefer the subject of a direct question to background such as
+    # "while on unemployment". A conditional "if I deduct" stays secondary.
+    direct_question = re.search(
+        r"\b(?:can|could|may|do|should) (?:i|we) (?:deduct|claim (?:a |the )?(?:tax )?deductions?)\b",
+        query,
+    )
     _, match, term = max(exact, default=(0, None, ""))
     family_member = term in {"spouse", "dependent", "child", "kids"}
-    if (match in (None, "insurance") or family_member) and asks_about_premium_deduction(
-        query
-    ):
+    if (
+        direct_question or match in (None, "insurance") or family_member
+    ) and asks_about_premium_deduction(query):
         return "social"
     # With an unsupported plan present require an explicit policy name.
     # Occupation words in the remaining text are not evidence of a policy.
