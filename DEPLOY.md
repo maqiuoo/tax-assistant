@@ -37,7 +37,7 @@ docker compose --env-file .env.example down
 | `HIYORI_PUBLIC_CONTACT` | 可公开的运营方名称与联系邮箱，写入前端隐私页，修改后重新构建 |
 | `HIYORI_NET` | 空闲私有 /24 网段的前三段，默认 `172.30.240`。代理占用 .2，应用占用 .3 |
 
-验证配置并构建镜像。确认目标域名、端口和镜像标签后再执行启动步骤。
+首次部署时，在代理启动前验证配置并构建镜像。确认目标域名、端口和镜像标签后再执行启动步骤。已有代理运行时，请使用下方「更新和回滚」中的校验命令。
 
 ```sh
 docker compose config -q
@@ -63,7 +63,15 @@ python3 -m pipelines.smoke hiyori.example.org
 
 ## 更新和回滚
 
-记录上次可用的镜像标签、代码版本与环境配置，保留该镜像。取新代码，更新 `HIYORI_RELEASE`，重复构建和验收。单实例替换期间可能短暂中断。若改过 Caddyfile，先验证配置，再用 `docker compose up -d --force-recreate --no-deps caddy` 重新加载。
+记录上次可用的镜像标签、代码版本与环境配置，保留该镜像。取新代码，更新 `HIYORI_RELEASE`。代理运行时，在现有容器内校验工作目录中的新配置，避免第二个容器占用同一固定地址。此命令使用运行中的 Caddy 版本和域名。
+
+```sh
+docker compose config -q
+docker compose exec -T caddy caddy validate --config - --adapter caddyfile < Caddyfile
+docker compose build --pull app
+```
+
+校验通过后重复「启动与验收」。若改过 Caddyfile，在验收前执行 `docker compose up -d --force-recreate --no-deps caddy` 重新加载。单实例替换期间可能短暂中断。
 
 若新应用验收失败，先把 `.env` 中的 `HIYORI_RELEASE` 恢复到上次可用标签。若代理或编排配置也有变更，先还原对应版本，再执行以下命令。使用同一个 Compose 项目名和证书卷。
 

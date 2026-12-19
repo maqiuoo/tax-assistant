@@ -37,7 +37,9 @@ jobs:
         working-directory: apps/web
       - name: Rehearse the HTTPS deployment on loopback
         run: |
+          docker compose --env-file .env.example run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile
           docker compose --env-file .env.example up --build -d --wait --wait-timeout 90
+          docker compose --env-file .env.example exec -T caddy caddy validate --config - --adapter caddyfile < Caddyfile
           for attempt in {1..10}; do
             if docker compose --env-file .env.example cp caddy:/data/caddy/pki/authorities/local/root.crt "$RUNNER_TEMP/hiyori.crt"; then
               break
