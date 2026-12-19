@@ -112,6 +112,8 @@ social:
   - 社会保险费
   - 社保费
   - 保険料控除
+  - pension premium deduction
+  - pension insurance premium deduction
   - premiums
   locked: true
   verified: false
