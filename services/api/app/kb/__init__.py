@@ -108,6 +108,14 @@ def search(message):
     # Only refine an insurance program match. Keep explicitly named policies
     # when the user mentions paying or deducting premiums as background.
     match = max(exact)[1] if exact else None
+    # Private plans are outside the catalog, including queries containing
+    # the literal alias "pension premium deduction".
+    if match in (None, "social") and re.search(
+        r"\b(?:private|personal|individual|corporate|occupational|foreign|overseas)"
+        r"(?:[ -](?:japanese|retirement|company|sector|supplementary))*[ -]pensions?\b",
+        query,
+    ):
+        return None
     if match in (None, "insurance") and asks_about_premium_deduction(query):
         return "social"
     if match:
