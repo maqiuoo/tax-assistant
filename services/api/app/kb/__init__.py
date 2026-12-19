@@ -135,12 +135,21 @@ def search(message):
     _, match, term = max(exact, default=(0, None, ""))
     family_member = term in {"spouse", "dependent", "child", "kids"}
     competing_policy = match not in (None, "insurance") and not family_member
+    public_plan = re.search(
+        r"\b(?:national pension|social insurance|national health insurance)\b", query
+    )
+    if (
+        excluded_plans
+        and not public_plan
+        and (not match or family_member or match == "social")
+    ):
+        return None
     if asks_about_premium_deduction(query, direct_only=competing_policy):
         return "social"
     # After removing private plans, require evidence beyond occupation.
     if excluded_plans and (not match or family_member):
         if re.search(r"\bstudents?\b", query) and re.search(
-            r"\bdefer(?:ring|ral)? (?:my |the )?(?:national )?pension\b", query
+            r"\bdefer(?:ring|ral)? (?:my |the )?national pension\b", query
         ):
             return "student"
         return None
