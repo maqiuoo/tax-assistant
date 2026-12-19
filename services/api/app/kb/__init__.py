@@ -138,6 +138,8 @@ def search(message):
     _, match, term = max(exact, default=(0, None, ""))
     family_member = term in {"spouse", "dependent", "child", "kids"}
     competing_policy = match not in (None, "insurance") and not family_member
+    if not match and "国民年金保険料" in query and "控除" in query:
+        return "social"
     # Keep original glossary matches, then normalize the Japanese program
     # name for English questions that quote it verbatim.
     if match == "social" and any(
