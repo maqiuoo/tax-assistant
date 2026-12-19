@@ -322,7 +322,13 @@ function App() {
           <div className="panel stack">
             <ShieldCheck size={32} />
             <p>{t('policy')}</p>
+            <p>{t('retention')}</p>
             <p>{t('aiNote')}</p>
+            {import.meta.env.VITE_PUBLIC_CONTACT && (
+              <p>
+                <strong>{t('operator')}</strong> {import.meta.env.VITE_PUBLIC_CONTACT}
+              </p>
+            )}
             <hr />
             <p>{t('notice')}</p>
             <small>{t('translated')}</small>

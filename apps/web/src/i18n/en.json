@@ -1,4 +1,6 @@
 {
+  "retention": "Encrypt or clear your local profile in Settings. Delete any unencrypted exports separately. To limit request rates, the server keeps up to 4096 recent IP addresses and request times in memory. Restarting the process clears them.",
+  "operator": "Operator and contact",
   "profileConflict": "Another tab changed your profile. Your last edit was not saved. Reload before editing again.",
   "reload": "Reload",
   "relative": "Relative",
@@ -12,7 +14,7 @@
   "start": "Start check",
   "browse": "Explore policies",
   "private": "Private by design",
-  "privateSub": "No account. Your profile stays on this device.",
+  "privateSub": "Saved locally. Checks use temporary server processing.",
   "source": "Official sources",
   "sourceSub": "Japanese references for every policy",
   "todo": "Checklist",

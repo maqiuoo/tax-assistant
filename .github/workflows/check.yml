@@ -35,3 +35,14 @@ jobs:
         working-directory: apps/web
       - run: npm run e2e
         working-directory: apps/web
+      - name: Rehearse the HTTPS deployment on loopback
+        run: |
+          docker compose --env-file .env.example up --build -d --wait --wait-timeout 90
+          for attempt in {1..10}; do
+            if docker compose --env-file .env.example cp caddy:/data/caddy/pki/authorities/local/root.crt "$RUNNER_TEMP/hiyori.crt"; then
+              break
+            fi
+            sleep 1
+          done
+          curl --retry 6 --retry-connrefused --cacert "$RUNNER_TEMP/hiyori.crt" -fsS https://localhost/ -o /dev/null
+          python -m pipelines.smoke localhost --ca-file "$RUNNER_TEMP/hiyori.crt"
