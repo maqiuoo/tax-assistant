@@ -156,7 +156,8 @@ async def respond(req):
     # An unsupported question should still receive the verification fallback.
     # A mention of the user's occupation in it isn't a request to save it.
     question = re.search(
-        r"\?|^(?:how|what|can|does|do|is|are|where|when)\b|如何|怎么|吗|(?:ですか|ますか|나요)(?=$|[\s。.!])",
+        r"\?|(?:^|[.,!;]\s*)(?:how|what|can|could|does|do|is|are|where|when|why|should)\b"
+        r"|如何|怎么|吗|(?:ですか|ますか|나요)(?=$|[\s。.!])",
         message,
         re.I,
     )
