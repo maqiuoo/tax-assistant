@@ -81,16 +81,20 @@ def index():
     return db
 
 
+def asks_about_premium_deduction(query):
+    premium = (
+        r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
+        r"(?:premiums?|contributions?)"
+    )
+    return re.search(
+        rf"\bdeduct (?:my |our |the )?{premium}\b|"
+        rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?deductible\b",
+        query,
+    )
+
+
 def search(message):
     query = normalize(message)
-    # A question about deducting a public premium is more specific than the
-    # insurance program's name. "Premiums" alone can also refer to deferral.
-    if re.search(r"\bdeduct(?:ing|ion|ions|ible|ed)?\b", query) and re.search(
-        r"\b(?:social insurance|national health insurance|pension(?: insurance)?) "
-        r"(?:premiums?|contributions?)\b",
-        query,
-    ):
-        return "social"
     exact = [
         (len(term), k)
         for k in POLICIES
@@ -101,8 +105,13 @@ def search(message):
             else term in query
         )
     ]
-    if exact:
-        return max(exact)[1]
+    # Only refine an insurance program match. Keep explicitly named policies
+    # when the user mentions paying or deducting premiums as background.
+    match = max(exact)[1] if exact else None
+    if match in (None, "insurance") and asks_about_premium_deduction(query):
+        return "social"
+    if match:
+        return match
     # Generic benefit types are insufficient evidence even if just one entry uses them.
     generic = {
         "allowance",
