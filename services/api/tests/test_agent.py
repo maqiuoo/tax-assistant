@@ -17,16 +17,21 @@ from services.api.app.rules import evaluate
 client = TestClient(app)
 
 
-def test_proxy_limits_use_distinct_forwarded_clients(monkeypatch):
+@pytest.fixture(autouse=True)
+def rate_buckets(monkeypatch):
     counters = OrderedDict()
     monkeypatch.setattr("services.api.app.main.buckets", counters)
+    return counters
+
+
+def test_proxy_limits_use_distinct_forwarded_clients(rate_buckets):
     proxy = "192.0.2.5"
     forwarded = TestClient(
         ProxyHeadersMiddleware(app, trusted_hosts=proxy), client=(proxy, 8000)
     )
     for ip in ("198.51.100.1", "198.51.100.2"):
         forwarded.post("/api/evaluate", json={}, headers={"X-Forwarded-For": ip})
-    assert list(counters) == ["198.51.100.1", "198.51.100.2"]
+    assert list(rate_buckets) == ["198.51.100.1", "198.51.100.2"]
 
 
 def chat(**kw):
