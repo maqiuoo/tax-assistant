@@ -114,6 +114,9 @@ social:
   - 保険料控除
   - pension premium deduction
   - pension insurance premium deduction
+  - national pension premium deduction
+  - national pension insurance premium deduction
+  - public pension premium deduction
   locked: true
   verified: false
   source: social
