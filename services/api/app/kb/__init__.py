@@ -141,7 +141,7 @@ def search(message):
     competing_policy = match not in (None, "insurance") and not family_member
     if not match and "国民年金保険料" in query and "控除" in query:
         # 控除 can also mean withholding from wages.
-        if re.search(r"給与|給料|賃金|報酬|天引き", query) and not re.search(
+        if re.search(r"給与(?!所得)|給料|賃金|報酬|天引き", query) and not re.search(
             r"確定申告|年末調整|所得控除|所得税", query
         ):
             return None
