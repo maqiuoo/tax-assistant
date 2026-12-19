@@ -87,12 +87,18 @@ def asks_about_premium_deduction(query):
         r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
         r"(?:premiums?|contributions?)"
     )
-    # Withholding premiums from a payment concerns collection, not tax relief.
-    if re.search(
-        rf"\b{premium} (?:deductions? |deducted )?from {owner}"
-        r"(?:pension|salary|paycheck|payroll|wages|pay)\b",
+    collection = (
+        rf"(?: deducted| withheld| deductions?)? from {owner}"
+        r"(?:pension|salary|paycheck|payroll|wages|pay)\b"
+    )
+    # Keep the tax predicate in "premiums withheld from my pay are deductible".
+    # Collection alone doesn't establish a tax question.
+    query = re.sub(
+        rf"\b({premium}){collection}(?= (?:(?:is|are) )?(?:tax[ -])?deductible\b)",
+        r"\1",
         query,
-    ):
+    )
+    if re.search(rf"\b{premium}{collection}", query):
         return False
     return re.search(
         rf"\b(?:deduct|deductions? (?:for|on|of)) {owner}{premium}\b|"
