@@ -114,11 +114,11 @@ def search(message):
             else term in query
         )
     ]
-    # A single English alias like "spouse" may just identify the payer.
-    # Keep explicit policy names ahead of incidental premium mentions.
+    # A family member may just identify the payer. Other policy terms
+    # such as "unemployment" retain their usual priority.
     _, match, term = max(exact, default=(0, None, ""))
-    single_alias = term.isascii() and " " not in term
-    if (match in (None, "insurance") or single_alias) and asks_about_premium_deduction(
+    family_member = term in {"spouse", "dependent", "child", "kids"}
+    if (match in (None, "insurance") or family_member) and asks_about_premium_deduction(
         query
     ):
         return "social"
