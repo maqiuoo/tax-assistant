@@ -143,15 +143,16 @@ def search(message):
     ):
         return match
     query = query.replace("国民年金", "national pension")
-    public_plan = re.search(
-        r"\b(?:national pension|social insurance|national health insurance)\b", query
-    )
-    if (
-        excluded_plans
-        and not public_plan
-        and (not match or family_member or match == "social")
-    ):
-        return None
+    if excluded_plans:
+        # Require the public qualifier on the premium itself. A reference
+        # to a different program elsewhere cannot qualify a generic pension.
+        query = re.sub(r"(?<!national )\bpension\b", " ", query)
+        if (
+            match == "social"
+            and term.startswith("pension ")
+            and "national " + term not in query
+        ):
+            return None
     if asks_about_premium_deduction(query, direct_only=competing_policy):
         return "social"
     # After removing private plans, require evidence beyond occupation.
