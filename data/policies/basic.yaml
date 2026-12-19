@@ -8,7 +8,7 @@ summary:
   ja: 合計所得金額が2500万円以下なら所得に応じて控除。非居住者は上限が異なります。
   zh-Hans: 合计所得不超过2500万日元时按所得分档扣除。非居民上限不同。
   ko: 합계소득이 2500만 엔 이하이면 소득에 따라 공제됩니다. 비거주자는 한도가 다릅니다.
-  en: Deduction varies with total income up to 2500 ten-thousand yen units. Nonresidents have a different cap.
+  en: The deduction varies by total income up to ¥25,000,000. A different cap applies to nonresidents.
 steps:
   ja: 源泉徴収票などで所得を集計し、勤務先で年末調整又は税務署で申告。
   zh-Hans: 根据源泉征收票等汇总所得，通过单位年末调整或向税务署申报。
@@ -18,4 +18,4 @@ deadline:
   ja: 確定申告期限は原則翌年3月15日
   zh-Hans: 确定申报期限原则为次年3月15日
   ko: 확정신고 원칙상 다음 해 3월 15일
-  en: Ordinary filing deadline March 15 (month 3) of the following year
+  en: Ordinary filing deadline is March 15 of the following year.

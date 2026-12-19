@@ -1,0 +1,30 @@
+{
+	admin off
+	log default {
+		exclude http.log.error
+	}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 2m
+		}
+	}
+}
+
+{$HIYORI_DOMAIN} {
+	header {
+		-Server
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Strict-Transport-Security "max-age=15552000"
+	}
+	@entry path / /index.html /sw.js /registerSW.js /manifest.webmanifest
+	header @entry Cache-Control "no-cache"
+	@post method POST
+	header @post >Cache-Control "no-store"
+
+	# Caddy replaces untrusted forwarding headers and streams text/event-stream.
+	reverse_proxy app:8080
+}

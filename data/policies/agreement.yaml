@@ -4,10 +4,11 @@ year: 2026
 sources:
 - agreement
 summary:
-  ja: 二重加入防止や加入期間の通算は相手国によります。中国・韓国との協定では期間通算はできません。
-  zh-Hans: 避免重复参保和年限合算依协定国而异。中日、韩日协定均不能合算年限。
-  ko: 이중 가입 방지와 기간 합산은 국가별로 다릅니다. 중국 및 한국과는 기간 합산이 불가합니다.
-  en: Double coverage relief and totalization depend on the partner country. Agreements with China and Korea exclude totalization.
+  ja: 二重加入防止や加入期間の通算は相手国によります。中国・韓国との協定では期間通算はできません。中国との協定は2019年9月、韓国との協定は2005年4月に発効しました。
+  zh-Hans: 避免重复参保和年限合算依协定国而异。中日、韩日协定均不能合算年限。中日协定于2019年9月生效，韩日协定于2005年4月生效。
+  ko: 이중 가입 방지와 기간 합산은 국가별로 다릅니다. 중국 및 한국과는 기간 합산이 불가합니다. 중국과의 협정은 2019년 9월, 한국과의 협정은 2005년 4월에 발효되었습니다.
+  en: Double coverage relief and totalization depend on the partner country. Agreements with China and Korea exclude totalization. The agreement
+    with China took effect in September 2019 and the agreement with Korea in April 2005.
 steps:
   ja: 相手国の対象制度表と加入記録を確認し年金事務所へ適用証明の要否を照会。
   zh-Hans: 对照协定国制度表和参保记录，向年金事务所核对是否需适用证明。

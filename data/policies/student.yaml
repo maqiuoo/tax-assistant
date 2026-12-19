@@ -7,8 +7,7 @@ summary:
   ja: 対象校の学生本人の前年所得基準は128万円＋扶養親族等の数×38万円＋社会保険料控除等。承認期間は追納しないと年金額に反映されません。
   zh-Hans: 指定学校学生本人上年所得标准为128万日元＋扶养亲属等人数×38万日元＋社保费扣除等。缓缴期间未补缴不计入年金额。
   ko: 대상 학교 학생의 전년 소득 기준은 128만 엔＋부양가족 수×38만 엔＋사회보험료 공제 등입니다. 추납하지 않으면 연금액에 반영되지 않습니다.
-  en: Prior income limit in ten-thousand yen units is 128 plus 38 per dependent plus applicable deductions. Deferred months only increase payments
-    if repaid.
+  en: The prior income limit is ¥1,280,000 plus ¥380,000 per dependent and applicable deductions. Deferred months only increase benefits if repaid.
 steps:
   ja: 学生証の写し又は在学証明書を添えて市区町村か年金事務所に申請。
   zh-Hans: 附学生证复印件或在读证明向市区町村或年金事务所申请。

@@ -1,0 +1,54 @@
+name: hiyori
+services:
+  app:
+    image: hiyori:${HIYORI_RELEASE:?Set a release tag}
+    build:
+      context: .
+      args:
+        VITE_PUBLIC_CONTACT: ${HIYORI_PUBLIC_CONTACT:-}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      ORIGINS: https://${HIYORI_DOMAIN:?Set a site hostname}
+      FORWARDED_ALLOW_IPS: ${HIYORI_NET:-172.30.240}.2
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks:
+      default:
+        ipv4_address: ${HIYORI_NET:-172.30.240}.3
+    logging: &logging
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      HIYORI_DOMAIN: ${HIYORI_DOMAIN:?Set a site hostname}
+    ports:
+      - "${HIYORI_BIND:-127.0.0.1}:80:80"
+      - "${HIYORI_BIND:-127.0.0.1}:443:443"
+    networks:
+      default:
+        ipv4_address: ${HIYORI_NET:-172.30.240}.2
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    logging: *logging
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${HIYORI_NET:-172.30.240}.0/24
+
+volumes:
+  certificates:
+  caddy_config:
