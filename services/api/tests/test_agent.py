@@ -141,6 +141,12 @@ def test_combined_marital_status(separator):
     assert turn.profile.married is None and turn.profile.spouse_income is None
 
 
+def test_japanese_work_reply():
+    turn = chat(field="work", message="会社員ですから、平日に働きます。")
+    assert turn.suggestion.work == "employee"
+    assert chat(field="work", message="会社員ですか。").suggestion is None
+
+
 def test_validation():
     for body in (
         {"message": "ＡＢ１２３４５６７８ＣＤ"},
