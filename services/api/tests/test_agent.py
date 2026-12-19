@@ -145,6 +145,7 @@ def test_japanese_work_reply():
     turn = chat(field="work", message="会社員ですから、平日に働きます。")
     assert turn.suggestion.work == "employee"
     assert chat(field="work", message="会社員ですか。").suggestion is None
+    assert chat(field="work", message="アルバイトでも会社員ですかね").suggestion is None
 
 
 def test_validation():

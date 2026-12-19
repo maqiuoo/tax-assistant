@@ -157,7 +157,7 @@ async def respond(req):
     # A mention of the user's occupation in it isn't a request to save it.
     question = re.search(
         r"\?|(?:^|[.,!;]\s*)(?:how|what|can|could|does|do|is|are|where|when|why|should)\b"
-        r"|如何|怎么|吗|(?:ですか|ますか|나요)(?=$|[\s。.!])",
+        r"|如何|怎么|吗|(?:(?:です|ます|でしょう)か(?:ね+|な)?|나요)(?=$|[\s。.!、])",
         message,
         re.I,
     )
