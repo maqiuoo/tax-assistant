@@ -87,6 +87,13 @@ def asks_about_premium_deduction(query):
         r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
         r"(?:premiums?|contributions?)"
     )
+    # Withholding premiums from a payment concerns collection, not tax relief.
+    if re.search(
+        rf"\b{premium} (?:deductions? |deducted )?from {owner}"
+        r"(?:pension|salary|paycheck|payroll|wages|pay)\b",
+        query,
+    ):
+        return False
     return re.search(
         rf"\b(?:deduct|deductions? (?:for|on|of)) {owner}{premium}\b|"
         rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b",
