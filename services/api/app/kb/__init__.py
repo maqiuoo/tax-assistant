@@ -87,8 +87,8 @@ def asks_about_premium_deduction(query):
         r"(?:premiums?|contributions?)"
     )
     return re.search(
-        rf"\bdeduct (?:my |our |the )?{premium}\b|"
-        rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?deductible\b",
+        rf"\b(?:deduct|deductions? (?:for|on|of)) (?:my |our |the )?{premium}\b|"
+        rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b",
         query,
     )
 
