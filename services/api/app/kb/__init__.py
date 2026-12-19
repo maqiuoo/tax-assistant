@@ -142,6 +142,8 @@ def search(message):
         term == normalize(TERMS[match][lang]) for lang in LANGS
     ):
         return match
+    # Preserve compound Japanese words for the full-text fallback.
+    original_query = query
     query = query.replace("国民年金", "national pension")
     if excluded_plans:
         # Require the public qualifier on the premium itself. A reference
@@ -179,7 +181,7 @@ def search(message):
     }
     words = [
         w
-        for w in re.findall(r"[a-z]{4,}|[一-龥ぁ-んァ-ン가-힣]{3,}", query)
+        for w in re.findall(r"[a-z]{4,}|[一-龥ぁ-んァ-ン가-힣]{3,}", original_query)
         if w not in generic
     ]
     if not words:
