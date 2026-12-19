@@ -81,7 +81,7 @@ def index():
     return db
 
 
-def asks_about_premium_deduction(query):
+def asks_about_premium_deduction(query, *, direct_only):
     owner = r"(?:my |our |the )?(?:[a-z]+['’]s )?"
     premium = (
         r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
@@ -100,8 +100,11 @@ def asks_about_premium_deduction(query):
     )
     if re.search(rf"\b{premium}{collection}", query):
         return False
+    request = rf"(?:deduct|(?:claim (?:a |the )?(?:tax )?)?deductions? (?:for|on|of)) {owner}{premium}\b"
+    if direct_only:
+        return re.search(rf"\b(?:can|could|may|do|should) (?:i|we) {request}", query)
     return re.search(
-        rf"\b(?:deduct|deductions? (?:for|on|of)) {owner}{premium}\b|"
+        rf"\b{request}|"
         rf"\b{premium} (?:(?:is|are) )?(?:tax[ -])?(?:deductible|deductions?)\b",
         query,
     )
@@ -129,15 +132,10 @@ def search(message):
     ]
     # Prefer the subject of a direct question to background such as
     # "while on unemployment". A conditional "if I deduct" stays secondary.
-    direct_question = re.search(
-        r"\b(?:can|could|may|do|should) (?:i|we) (?:deduct|claim (?:a |the )?(?:tax )?deductions?)\b",
-        query,
-    )
     _, match, term = max(exact, default=(0, None, ""))
     family_member = term in {"spouse", "dependent", "child", "kids"}
-    if (
-        direct_question or match in (None, "insurance") or family_member
-    ) and asks_about_premium_deduction(query):
+    competing_policy = match not in (None, "insurance") and not family_member
+    if asks_about_premium_deduction(query, direct_only=competing_policy):
         return "social"
     # After removing private plans, require evidence beyond occupation.
     if excluded_plans and (not match or family_member):
