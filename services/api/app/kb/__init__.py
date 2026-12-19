@@ -82,15 +82,20 @@ def index():
     return db
 
 
-def asks_about_premium_deduction(query, *, direct_only):
+def asks_about_premium_deduction(query, *, direct_only, require_public):
     owner = r"(?:my |our |the )?(?:[a-z]+['’]s )?"
+    # Qualify only the plan being deducted. A payment source such as
+    # "from my pension" must remain intact to distinguish withholding.
+    pension = r"(?:national|public) pension"
+    if not require_public:
+        pension = rf"(?:{pension}|pension)"
     premium = (
-        r"(?:social insurance|national health insurance|(?:national )?pension(?: insurance)?) "
+        rf"(?:social insurance|national health insurance|{pension}(?: insurance)?) "
         r"(?:premiums?|contributions?)"
     )
     collection = (
         rf"(?: deducted| withheld| deductions?)? from {owner}"
-        r"(?:pension|salary|paycheck|payroll|wages|pay)\b"
+        r"(?:(?:(?:private|national|public) )?pension|salary|paycheck|payroll|wages|pay)\b"
     )
     # Keep the tax predicate in "premiums withheld from my pay are deductible".
     # Collection alone doesn't establish a tax question.
@@ -113,12 +118,9 @@ def asks_about_premium_deduction(query, *, direct_only):
 
 def search(message):
     query = normalize(message)
-    # Exclude only the unsupported plan name. Another phrase in the same
-    # question may explicitly ask about a public program.
-    query, excluded_plans = re.subn(
+    excluded_plans = re.search(
         r"\b(?:private|personal|individual|corporate|occupational|foreign|overseas)"
         r"(?:[ -](?:japanese|retirement|company|sector|supplementary))*[ -]pensions?\b",
-        " ",
         query,
     )
     exact = [
@@ -145,19 +147,14 @@ def search(message):
     # Preserve compound Japanese words for the full-text fallback.
     original_query = query
     query = query.replace("国民年金", "national pension")
-    if excluded_plans:
-        # Require the public qualifier on the premium itself. A reference
-        # to a different program elsewhere cannot qualify a generic pension.
-        query = re.sub(r"(?<!national )\bpension\b", " ", query)
-        if (
-            match == "social"
-            and term.startswith("pension ")
-            and "national " + term not in query
-        ):
-            return None
-    if asks_about_premium_deduction(query, direct_only=competing_policy):
+    if excluded_plans and match == "social" and term.startswith("pension "):
+        match = None
+        competing_policy = False
+    if asks_about_premium_deduction(
+        query, direct_only=competing_policy, require_public=bool(excluded_plans)
+    ):
         return "social"
-    # After removing private plans, require evidence beyond occupation.
+    # When private plans are mentioned, require evidence beyond occupation.
     if excluded_plans and (not match or family_member):
         if re.search(r"\bstudents?\b", query) and re.search(
             r"\bdefer(?:ring|ral)? (?:my |the )?national pension\b", query
